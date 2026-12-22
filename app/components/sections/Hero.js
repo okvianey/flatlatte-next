@@ -32,11 +32,6 @@ export default function Hero() {
 
           {/* Contenido principal */}
           <div>
-
-            <p className="text-sm font-medium text-[var(--accent)] mb-4">
-              Desarrollo web para pequeños negocios
-            </p>
-
             <h1 className="
               text-5xl
               sm:text-6xl
