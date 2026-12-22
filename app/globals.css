@@ -29,35 +29,48 @@
 }
 
 /* ===== BASE STYLES ===== */
-html, body, #__next {
-  height: 100%;
-}
+@layer base {
+  html,
+  body,
+  #__next {
+    height: 100%;
+  }
 
-html {
-  scroll-behavior: smooth;
-  scroll-padding-top: 90px;
-}
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 90px;
+  }
 
-body {
-  @apply font-sans font-normal text-lg bg-[var(--bg)] text-[var(--text-default)];
-}
+  body {
+    @apply font-sans font-normal text-lg
+      bg-[var(--bg)] text-[var(--text-default)];
+  }
 
-a {
-  @apply text-[var(--text-default)];
-}
+  a {
+    color: inherit;
+  }
 
-button,
-input,
-select,
-textarea {
-  font-family: var(--font-body), sans-serif;
-}
+  button,
+  input,
+  select,
+  textarea {
+    font-family: var(--font-body), sans-serif;
+  }
 
-/* ===== TYPOGRAPHY ===== */
-h1, h2, h3, h4, h5, h6 {
-  font-family: var(--font-display), sans-serif;
-  color: var(--text-default);
-  font-weight: 600;
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-display), sans-serif;
+    color: inherit;
+    font-weight: 600;
+  }
+
+  ::selection {
+    @apply bg-yellow-200;
+  }
 }
 
 .brand {
@@ -220,10 +233,6 @@ h1, h2, h3, h4, h5, h6 {
 
   .btn {
     @apply px-6 py-2.5 text-xs;
-  }
-
-  h2 {
-    @apply text-3xl;
   }
 }
 

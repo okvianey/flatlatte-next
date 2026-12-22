@@ -42,7 +42,7 @@ export default function ServicePage({ content }) {
   );
 
   const message = encodeURIComponent(
-    `¡Hola, Flat Latte! Me gustaría recibir información sobre ${content.eyebrow.toLowerCase()}.`
+    `¡Hola, Flat latte! Me gustaría recibir información sobre ${content.eyebrow.toLowerCase()}.`
   );
 
   const whatsappUrl =
@@ -148,7 +148,7 @@ export default function ServicePage({ content }) {
 
                 <Image
                   src={heroProject.img}
-                  alt={`Proyecto ${heroProject.title} desarrollado por Flat Latte`}
+                  alt={`Proyecto ${heroProject.title} desarrollado por Flat latte`}
                   fill
                   loading="eager"
                   fetchPriority="high"
@@ -385,7 +385,7 @@ export default function ServicePage({ content }) {
 
               <p className="max-w-2xl mx-auto">
                 Conoce algunas de las soluciones digitales
-                que hemos preparado en Flat Latte.
+                que hemos preparado en Flat latte.
               </p>
             </header>
 

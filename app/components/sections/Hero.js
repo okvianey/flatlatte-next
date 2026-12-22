@@ -124,7 +124,7 @@ export default function Hero() {
 
               <Image
                 src={imgHero}
-                alt="Trabajando en el desarrollo de proyectos digitales de Flat Latte"
+                alt="Trabajando en el desarrollo de proyectos digitales de Flat latte"
                 fill
                 loading="eager"
                 fetchPriority="high"

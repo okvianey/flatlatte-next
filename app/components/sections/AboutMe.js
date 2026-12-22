@@ -43,11 +43,11 @@ export default function AboutMe() {
 
         </header>
 
-        {/* Sobre Flat Latte */}
+        {/* Sobre Flat latte */}
         <div className="max-w-3xl mx-auto space-y-5 leading-relaxed mb-12">
 
           <p>
-            Flat Latte nace de una idea sencilla: la tecnología
+            Flat latte nace de una idea sencilla: la tecnología
             debería facilitar las cosas, no complicarlas.
           </p>
 
@@ -74,7 +74,7 @@ export default function AboutMe() {
             <div className="relative w-20 h-20 md:w-24 md:h-24 rounded-full overflow-hidden shrink-0">
               <Image
                 src="/assets/img/vianey.webp"
-                alt="Vianey Marcelo, fundadora de Flat Latte"
+                alt="Vianey Marcelo, fundadora de Flat latte"
                 fill
                 sizes="96px"
                 className="object-cover"
@@ -104,7 +104,7 @@ export default function AboutMe() {
             <p>
               Mi experiencia en desarrollo web, producción
               multimedia y diseño instruccional influye en la
-              forma en que trabajamos en Flat Latte: buscando
+              forma en que trabajamos en Flat latte: buscando
               que cada solución sea clara, funcional y fácil
               de utilizar.
             </p>

@@ -43,7 +43,7 @@ Incluye:
 • Hasta 2 secciones.
 • Catálogo de hasta 10 productos.
 • Botón directo a WhatsApp.
-• Enlace Flat Latte durante el primer año.
+• Enlace Flat latte durante el primer año.
 • 2 revisiones incluidas.
 • Diseño adaptable a celulares.
 
@@ -141,7 +141,7 @@ No hay mensualidades obligatorias ni cobros automáticos.`,
 
       a: `La renovación corresponde a los servicios técnicos necesarios para mantener tu proyecto en línea después del primer año.
 
-Enlace Flat Latte: ${formatPrice(enlaceFlatlatte.price)} al año.
+Enlace Flat latte: ${formatPrice(enlaceFlatlatte.price)} al año.
 
 • Enlace activo (tunegocio.flatlatte.com).
 • Mantenimiento técnico.

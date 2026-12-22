@@ -1,5 +1,5 @@
 export const siteConfig = {
-  name: "Flat Latte",
+  name: "Flat latte",
   url: "https://flatlatte.com",
   locale: "es_MX",
 
@@ -37,7 +37,7 @@ export function createPageMetadata({
       images: [
         {
           url: image,
-          alt: `${title} - Flat Latte`,
+          alt: `${title} - Flat latte`,
         },
       ],
     },

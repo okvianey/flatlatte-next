@@ -926,7 +926,7 @@ export default function Cotizador() {
 
                   {hasCustomDomain
                     ? "Dominio y hospedaje"
-                    : "Enlace Flat Latte"}
+                    : "Enlace Flat latte"}
 
                 </p>
 

@@ -2,9 +2,15 @@ import { Space_Grotesk, DM_Sans } from "next/font/google";
 import "@/globals.css";
 
 import AOSProvider from "@/components/ui/AOSProvider";
-import Header from "@/components/sections/Header";
+
+import HeaderRouter from "@/components/sections/HeaderRouter";
+
 import Footer from "@/components/sections/Footer";
+import FooterSocios from "@/components/sections/FooterSocios";
+import FooterRouter from "@/components/sections/FooterRouter";
+
 import { siteConfig } from "@/assets/seo";
+
 import GoogleAnalytics
   from "@/components/analytics/GoogleAnalytics";
 
@@ -24,23 +30,23 @@ export const metadata = {
   metadataBase: new URL(siteConfig.url),
 
   title: {
-    default: `${siteConfig.title} | Flat Latte`,
-    template: "%s | Flat Latte",
+    default: `${siteConfig.title} | Flat latte`,
+    template: "%s | Flat latte",
   },
 
   description: siteConfig.description,
 
-  applicationName: "Flat Latte",
+  applicationName: "Flat latte",
 
   authors: [
     {
-      name: "Flat Latte",
+      name: "Flat latte",
       url: siteConfig.url,
     },
   ],
 
-  creator: "Flat Latte",
-  publisher: "Flat Latte",
+  creator: "Flat latte",
+  publisher: "Flat latte",
 
   robots: {
     index: true,
@@ -55,7 +61,7 @@ export const metadata = {
   },
 
   openGraph: {
-    title: `${siteConfig.title} | Flat Latte`,
+    title: `${siteConfig.title} | Flat latte`,
     description: siteConfig.description,
     siteName: siteConfig.name,
     locale: siteConfig.locale,
@@ -65,14 +71,14 @@ export const metadata = {
         url: siteConfig.image,
         width: 1200,
         height: 630,
-        alt: "Flat Latte - Desarrollo web para pequeños negocios",
+        alt: "Flat latte - Desarrollo web para pequeños negocios",
       },
     ],
   },
 
   twitter: {
     card: "summary_large_image",
-    title: `${siteConfig.title} | Flat Latte`,
+    title: `${siteConfig.title} | Flat latte`,
     description: siteConfig.description,
     images: [siteConfig.image],
   },
@@ -83,16 +89,20 @@ export default function RootLayout({ children }) {
     <html lang="es">
 
       <body
-        className={`${spaceGrotesk.variable} ${dmSans.variable} relative`}
+        className={`${spaceGrotesk.variable}
+          ${dmSans.variable} relative`}
       >
 
-        <Header />
+        <HeaderRouter />
 
         <AOSProvider>
           {children}
         </AOSProvider>
 
-        <Footer />
+        <FooterRouter
+          mainFooter={<Footer />}
+          sociosFooter={<FooterSocios />}
+        />
 
         <GoogleAnalytics />
 

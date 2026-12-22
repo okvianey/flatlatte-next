@@ -43,21 +43,21 @@ export default function Header() {
         {/* Logo */}
         <Link
           href="/"
-          aria-label="Flat Latte - Inicio"
+          aria-label="Flat latte - Inicio"
           onClick={closeMenu}
           className="flex items-center gap-3 shrink-0"
         >
           <Image
             src={logo}
-            alt="Flat Latte"
-            width={60}
-            height={60}
+            alt="Flat latte"
+            width={50}
+            height={50}
             className="w-[45px] lg:w-[50px] h-auto"
             loading="eager"
           />
 
           <span className="brand hidden lg:block whitespace-nowrap">
-            flat latte
+            Flat latte
           </span>
         </Link>
 

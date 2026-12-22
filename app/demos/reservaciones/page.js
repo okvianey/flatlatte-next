@@ -76,7 +76,7 @@ export default function ReservacionesDemo() {
   function openWhatsApp() {
     if (!confirm) return;
     const text = encodeURIComponent(
-      `Flat Latte Demo:%0AHola ${confirm.nombre} — tu reservación está confirmada para el ${confirm.fecha} a las ${confirm.hora} para ${confirm.personas} personas. Te esperamos en [Nombre del Café]. Si necesitas cambiarla responde este mensaje.`
+      `Flat latte Demo:%0AHola ${confirm.nombre} — tu reservación está confirmada para el ${confirm.fecha} a las ${confirm.hora} para ${confirm.personas} personas. Te esperamos en [Nombre del Café]. Si necesitas cambiarla responde este mensaje.`
     );
     // Abre WhatsApp Web con el texto (usuario puede enviarlo)
     window.open(`https://wa.me/?text=${text}`, "_blank");
@@ -197,7 +197,7 @@ export default function ReservacionesDemo() {
         </div>
 
         <footer className="mt-10 text-center text-gray-500">
-          <p>Demo creado por Flat Latte — Reservaciones automáticas (demo)</p>
+          <p>Demo creado por Flat latte — Reservaciones automáticas (demo)</p>
         </footer>
       </div>
     </main>

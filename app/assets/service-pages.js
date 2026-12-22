@@ -169,7 +169,7 @@ export const servicePages = {
       {
         question: "¿Puedo usar mi propio dominio?",
         answer:
-          "Sí. El catálogo incluye un enlace Flat Latte durante el primer año. Si prefieres utilizar un dominio personalizado, puedes agregarlo desde nuestro cotizador.",
+          "Sí. El catálogo incluye un enlace Flat latte durante el primer año. Si prefieres utilizar un dominio personalizado, puedes agregarlo desde nuestro cotizador.",
       },
     ],
 
@@ -185,7 +185,7 @@ export const servicePages = {
     seoTitle: "Diseño de páginas web en Coatzacoalcos, Veracruz",
 
     seoDescription:
-      "Flat Latte es un estudio de desarrollo web en Coatzacoalcos. Creamos páginas web y catálogos digitales para pequeños negocios desde $1,900 MXN.",
+      "Flat latte es un estudio de desarrollo web en Coatzacoalcos. Creamos páginas web y catálogos digitales para pequeños negocios desde $1,900 MXN.",
 
     eyebrow: "Desarrollo web en Coatzacoalcos",
 
@@ -245,7 +245,7 @@ export const servicePages = {
       {
         question: "¿Cuánto cuesta una página web en Coatzacoalcos?",
         answer:
-          "En Flat Latte ofrecemos catálogos digitales desde $1,900 MXN y páginas web profesionales desde $4,500 MXN. Puedes configurar tu proyecto en nuestro cotizador.",
+          "En Flat latte ofrecemos catálogos digitales desde $1,900 MXN y páginas web profesionales desde $4,500 MXN. Puedes configurar tu proyecto en nuestro cotizador.",
       },
       {
         question: "¿Trabajan únicamente en Coatzacoalcos?",
@@ -266,7 +266,7 @@ export const servicePages = {
 
     related: {
       href: "/nosotros/",
-      label: "Conoce al equipo de Flat Latte",
+      label: "Conoce al equipo de Flat latte",
     },
   },
 };

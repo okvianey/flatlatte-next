@@ -30,8 +30,8 @@ export default function Okvianey() {
     {
       href: "https://flatlatte.com/",
       image: "/assets/img/flatlatte.webp",
-      alt: "Flat Latte",
-      text: "Flat Latte",
+      alt: "Flat latte",
+      text: "Flat latte",
       description: "Sitios Web para cafeterías",
       emoji: "💻"
     },
@@ -78,7 +78,7 @@ export default function Okvianey() {
                   rel="noopener noreferrer"
                   className="font-bold underline underline-offset-4 hover:text-gray-500 transition-colors"
                 >
-                  Flat Latte
+                  Flat latte
                 </a>{" "}
                 o haciendo música con el{" "}
                 <a

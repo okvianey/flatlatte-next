@@ -43,7 +43,7 @@ export async function generateMetadata({ params }) {
     description:
       project.seoDescription ||
       project.description ||
-      `Conoce ${project.title}, un proyecto desarrollado por Flat Latte.`,
+      `Conoce ${project.title}, un proyecto desarrollado por Flat latte.`,
 
     path: project.href,
 
@@ -167,7 +167,7 @@ export default async function PortfolioPage({ params }) {
 
             <Image
               src={mainImage}
-              alt={`${project.title} - Proyecto desarrollado por Flat Latte`}
+              alt={`${project.title} - Proyecto desarrollado por Flat latte`}
               fill
               loading="eager"
               sizes="(max-width: 768px) 100vw, 1152px"

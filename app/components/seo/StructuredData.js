@@ -5,7 +5,7 @@ export default function StructuredData() {
 
     "@id": "https://flatlatte.com/#organization",
 
-    name: "Flat Latte",
+    name: "Flat latte",
     url: "https://flatlatte.com",
 
     logo:
@@ -33,7 +33,7 @@ export default function StructuredData() {
 
     hasOfferCatalog: {
       "@type": "OfferCatalog",
-      name: "Servicios de Flat Latte",
+      name: "Servicios de Flat latte",
 
       itemListElement: [
         {

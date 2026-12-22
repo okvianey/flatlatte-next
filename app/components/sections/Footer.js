@@ -29,7 +29,7 @@ export default function Footer() {
 
   const companyLinks = [
     {
-      title: "Conoce Flat Latte",
+      title: "Conoce Flat latte",
       url: "/nosotros/",
     },
     {
@@ -63,7 +63,7 @@ export default function Footer() {
             >
 
               <h4 className="brand relative z-10">
-                Flat Latte
+                Flat latte
               </h4>
 
               <p className="text-xs relative z-10 mt-1">
@@ -86,7 +86,7 @@ export default function Footer() {
                 href="https://wa.me/529223400366?text=Hola%21%20Me%20gustar%C3%ADa%20informaci%C3%B3n"
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label="Contactar a Flat Latte por WhatsApp"
+                aria-label="Contactar a Flat latte por WhatsApp"
                 className="relative inline-block group text-2xl"
                 data-analytics-location="footer"
               >
@@ -106,7 +106,7 @@ export default function Footer() {
 
           {/* Soluciones */}
 
-          <nav aria-label="Servicios de Flat Latte">
+          <nav aria-label="Servicios de Flat latte">
 
             <h4 className="text-base font-semibold mb-4">
               Soluciones
@@ -128,12 +128,12 @@ export default function Footer() {
 
           </nav>
 
-          {/* Información de Flat Latte */}
+          {/* Información de Flat latte */}
 
-          <nav aria-label="Información de Flat Latte">
+          <nav aria-label="Información de Flat latte">
 
             <h4 className="text-base font-semibold mb-4">
-              Flat Latte
+              Flat latte
             </h4>
 
             <ul className="flex flex-col items-start gap-3 text-sm">
@@ -159,7 +159,7 @@ export default function Footer() {
         <div className="border-t border-black/10 mt-10 pt-5 flex flex-col md:flex-row items-center justify-between gap-3 text-xs opacity-70">
 
           <p>
-            © {new Date().getFullYear()} Flat Latte.
+            © {new Date().getFullYear()} Flat latte.
           </p>
 
           <AnalyticsPreferences />

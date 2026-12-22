@@ -3,7 +3,7 @@ import "bootstrap-icons/font/bootstrap-icons.css";
 
 export default function Contact() {
   const message = encodeURIComponent(
-    "¡Hola, Flat Latte! Me gustaría platicar sobre mi negocio y conocer qué opciones tienen para mí."
+    "¡Hola, Flat latte! Me gustaría platicar sobre mi negocio y conocer qué opciones tienen para mí."
   );
 
   const whatsappUrl = `https://wa.me/529223400366?text=${message}`;

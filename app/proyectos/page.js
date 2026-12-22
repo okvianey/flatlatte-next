@@ -8,7 +8,7 @@ export const metadata = createPageMetadata({
   title: "Proyectos de diseño y desarrollo web",
 
   description:
-    "Conoce los proyectos de Flat Latte: páginas web, catálogos digitales y soluciones para pequeños negocios. Explora ejemplos reales de nuestro trabajo.",
+    "Conoce los proyectos de Flat latte: páginas web, catálogos digitales y soluciones para pequeños negocios. Explora ejemplos reales de nuestro trabajo.",
 
   path: "/proyectos/",
 });

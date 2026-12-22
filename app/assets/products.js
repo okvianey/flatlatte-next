@@ -25,14 +25,14 @@ export const products = [
       "Hasta 2 secciones",
       "Catálogo con hasta 10 productos",
       "Botón directo a WhatsApp",
-      "Subdominio Flat Latte incluido el primer año",
+      "Subdominio Flat latte incluido el primer año",
       // "Entrega en 48 horas",
       "2 revisiones incluidas",
       // "Video tutorial"
     ],
 
     renewalNote:
-      "Renovación del enlace Flat Latte: $400 MXN al año, a partir del segundo año. Sin cobros automáticos.",
+      "Renovación del enlace Flat latte: $400 MXN al año, a partir del segundo año. Sin cobros automáticos.",
 
     cta: "Quiero mi catálogo",
     ejemplo: "https://bocanada.flatlatte.com/",
