@@ -3,27 +3,43 @@ import Link from "next/link";
 import ButtonHighlight from "../ui/ButtonHighlight";
 
 export default function Footer() {
-  const footerLinks = [
+
+  const serviceLinks = [
     {
-      title: "Conoce Flat Latte",
-      url: "/nosotros/"
+      title: "Páginas web",
+      url: "/servicios/paginas-web/",
     },
     {
-      title: "Proyectos",
-      url: "/proyectos/"
+      title: "Catálogos digitales",
+      url: "/servicios/catalogo-whatsapp/",
+    },
+    {
+      title: "Diseño web en Coatzacoalcos",
+      url: "/diseno-web-coatzacoalcos/",
     },
     {
       title: "Precios",
-      url: "/precios/"
+      url: "/precios/",
+    },
+  ];
+
+  const companyLinks = [
+    {
+      title: "Conoce Flat Latte",
+      url: "/nosotros/",
+    },
+    {
+      title: "Proyectos",
+      url: "/proyectos/",
     },
     {
       title: "Socios",
-      url: "/socios/"
+      url: "/socios/",
     },
     {
       title: "Contacto",
-      url: "/#contact"
-    }
+      url: "/#contact",
+    },
   ];
 
   return (
@@ -31,64 +47,104 @@ export default function Footer() {
 
       <div className="container py-10">
 
-        <div className="flex flex-col lg:flex-row items-center justify-between gap-8">
+        <div className="grid grid-cols-2 lg:grid-cols-[2fr_1.5fr_1fr] gap-8 lg:gap-12">
 
           {/* Identidad de marca */}
-          <Link
-            href="/"
-            className="font-bold relative inline-block group py-1 text-center lg:text-left"
-          >
-            <h4 className="relative z-10">
+          <div className="col-span-2 lg:col-span-1 text-center lg:text-left">
+
+            <Link
+              href="/"
+              className="font-bold relative inline-block group py-1"
+            >
+              <h4 className="brand relative z-10">
+                Flat Latte
+              </h4>
+
+              <p className="text-xs relative z-10 mt-1">
+                Hecho con café y código
+              </p>
+
+              <span className="absolute bottom-0 left-0 w-0 py-3 bg-yellow-200 opacity-60 -rotate-1 transition-all duration-300 group-hover:w-full z-0" />
+
+            </Link>
+
+            <p className="text-sm leading-relaxed mt-4 max-w-xs mx-auto sm:mx-0">
+              Soluciones digitales para pequeños negocios.
+            </p>
+
+            {/* WhatsApp */}
+            <div className="mt-4">
+
+              <a
+                href="https://wa.me/529223400366?text=Hola%21%20Me%20gustar%C3%ADa%20informaci%C3%B3n"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Contactar a Flat Latte por WhatsApp"
+                className="relative inline-block group text-2xl"
+              >
+                <i
+                  className="bi bi-whatsapp relative z-10 py-1 px-2"
+                  aria-hidden="true"
+                />
+
+                <span className="absolute bottom-0 left-0 w-0 py-4 bg-yellow-200 opacity-60 -rotate-1 transition-all duration-300 group-hover:w-full z-0" />
+
+              </a>
+
+            </div>
+
+          </div>
+
+          {/* Soluciones */}
+          <nav aria-label="Servicios de Flat Latte">
+
+            <h4 className="text-base font-semibold mb-4">
+              Soluciones
+            </h4>
+
+            <ul className="flex flex-col items-start gap-3 text-sm">
+
+              {serviceLinks.map((item) => (
+                <li key={item.url}>
+
+                  <ButtonHighlight url={item.url}>
+                    {item.title}
+                  </ButtonHighlight>
+
+                </li>
+              ))}
+
+            </ul>
+
+          </nav>
+
+          {/* Información de Flat Latte */}
+          <nav aria-label="Información de Flat Latte">
+
+            <h4 className="text-base font-semibold mb-4">
               Flat Latte
             </h4>
 
-            <p className="text-xs relative z-10">
-              Hecho con café y código
-            </p>
+            <ul className="flex flex-col items-start gap-3 text-sm">
 
-            <span className="absolute bottom-0 left-0 w-0 py-3 bg-yellow-200 opacity-60 -rotate-1 transition-all duration-300 group-hover:w-full z-0" />
-          </Link>
+              {companyLinks.map((item) => (
+                <li key={item.url}>
 
-          {/* Navegación */}
-          <nav
-            aria-label="Navegación del pie de página"
-            className="flex flex-wrap justify-center items-center gap-x-5 gap-y-3 text-sm"
-          >
-            {footerLinks.map((item) => (
-              <ButtonHighlight
-                key={item.url}
-                url={item.url}
-              >
-                {item.title}
-              </ButtonHighlight>
-            ))}
+                  <ButtonHighlight url={item.url}>
+                    {item.title}
+                  </ButtonHighlight>
+
+                </li>
+              ))}
+
+            </ul>
+
           </nav>
-
-          {/* WhatsApp */}
-          <div className="flex items-center justify-center">
-
-            <a
-              href="https://wa.me/529223400366?text=Hola%21%20Me%20gustar%C3%ADa%20informaci%C3%B3n"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Contactar a Flat Latte por WhatsApp"
-              className="relative inline-block group text-3xl"
-            >
-              <i
-                className="bi bi-whatsapp relative z-10 py-1 px-2"
-                aria-hidden="true"
-              />
-
-              <span className="absolute bottom-0 left-0 w-0 py-4 bg-yellow-200 opacity-60 -rotate-1 transition-all duration-300 group-hover:w-full z-0" />
-
-            </a>
-
-          </div>
 
         </div>
 
         {/* Información inferior */}
-        <div className="border-t border-black/10 mt-8 pt-5 flex flex-col md:flex-row items-center justify-between gap-3 text-xs opacity-70">
+        <div className="border-t border-black/10 mt-10 pt-5 flex flex-col md:flex-row items-center justify-between gap-3 text-xs opacity-70">
 
           <p>
             © {new Date().getFullYear()} Flat Latte.

@@ -9,6 +9,9 @@ export default function sitemap() {
     "/precios/",
     "/proyectos/",
     "/nosotros/",
+    "/servicios/paginas-web/",
+    "/servicios/catalogo-whatsapp/",
+    "/diseno-web-coatzacoalcos/",
   ];
 
   const projectPages = portfolioItems
