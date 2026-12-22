@@ -3,6 +3,7 @@ import ButtonIconL from "@/components/ui/ButtonIconL";
 import Image from "next/image";
 import Link from "next/link";
 import "bootstrap-icons/font/bootstrap-icons.css";
+import { createPageMetadata } from "@/assets/seo";
 
 
 // Obtener slug del proyecto
@@ -16,6 +17,40 @@ export async function generateStaticParams() {
   return portfolioItems.map((item) => ({
     slug: item.slug || getSlugFromHref(item.href),
   }));
+}
+
+export async function generateMetadata({ params }) {
+  const { slug } = await params;
+
+  const project = portfolioItems.find(
+    (item) =>
+      item.slug === slug ||
+      item.href.replace("/proyectos/", "").replace(/\/$/, "") === slug
+  );
+
+  if (!project) {
+    return {
+      title: "Proyecto no encontrado",
+      robots: {
+        index: false,
+      },
+    };
+  }
+
+  return createPageMetadata({
+    title: project.seoTitle || project.title,
+
+    description:
+      project.seoDescription ||
+      project.description ||
+      `Conoce ${project.title}, un proyecto desarrollado por Flat Latte.`,
+
+    path: project.href,
+
+    image:
+      project.img?.src ||
+      "/assets/img/og-flatlatte.jpg",
+  });
 }
 
 

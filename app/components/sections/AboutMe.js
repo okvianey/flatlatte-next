@@ -67,7 +67,7 @@ export default function AboutMe() {
         </div>
 
         {/* Fundadora */}
-        <div className="max-w-3xl mx-auto bg-white border border-neutral-200 rounded-2xl p-6 md:p-8">
+        {/* <div className="max-w-3xl mx-auto bg-white border border-neutral-200 rounded-2xl p-6 md:p-8">
 
           <div className="flex items-center gap-5 mb-6">
 
@@ -111,7 +111,7 @@ export default function AboutMe() {
 
           </div>
 
-        </div>
+        </div> */}
 
         {/* Filosofía */}
         <div className="mt-16 md:mt-24">

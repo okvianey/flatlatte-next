@@ -70,10 +70,25 @@ export default function Okvianey() {
     
             <div className="text-gray-700 text-sm space-y-3">
               <p>
-                   Soy comunicóloga y combino el diseño instruccional, el desarrollo web y la producción multimedia para hacer del aprendizaje algo sencillo, práctico y creativo.
-              </p>
-              <p>
-                Cuando no estoy diseñando cursos, ando tomando café, escribiendo código para <strong>Flat Latte</strong> o haciendo música con el <strong>mapache intelectual</strong>.
+                Cuando no estoy diseñando cursos, ando tomando café,
+                escribiendo código para{" "}
+                <a
+                  href="https://flatlatte.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-bold underline underline-offset-4 hover:text-gray-500 transition-colors"
+                >
+                  Flat Latte
+                </a>{" "}
+                o haciendo música con el{" "}
+                <a
+                  href="https://www.youtube.com/@mapache.intelectual"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-bold underline underline-offset-4 hover:text-gray-500 transition-colors"
+                >
+                  Mapache Intelectual
+                </a>.
               </p>
 
             </div>

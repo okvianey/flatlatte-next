@@ -1,14 +1,19 @@
 import AboutMe from "@/components/sections/AboutMe";
+import { createPageMetadata } from "@/assets/seo";
 
-export const metadata = {
-  title: "Nosotros | Flat Latte",
+export const metadata = createPageMetadata({
+  title: "Estudio de desarrollo web en Coatzacoalcos",
+
   description:
-    "Somos un estudio digital independiente que desarrolla soluciones web para pequeños negocios en México.",
-  alternates: {
-    canonical: "https://flatlatte.com/nosotros/"
-  }
-};
+    "Somos Flat Latte, un pequeño estudio de desarrollo web en Coatzacoalcos, Veracruz. Creamos soluciones digitales simples y funcionales para negocios de todo México.",
 
-export default function NosotrosPage() {
-  return <AboutMe />;
+  path: "/nosotros/",
+});
+
+export default function Nosotros() {
+  return (
+    <main>
+      <AboutMe />
+    </main>
+  );
 }

@@ -24,7 +24,7 @@ export default function LastProjects() {
         <div className="text-center mb-10">
 
           <h2 className="subtitle">
-            Proyectos recién molidos ☕
+            Proyectos recién molidos
           </h2>
 
           <p className="max-w-2xl mx-auto text-neutral-600">

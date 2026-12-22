@@ -1,32 +1,95 @@
-import CalendlyPopup from "../ui/CalendlyPopup"
+import Link from "next/link";
+import "bootstrap-icons/font/bootstrap-icons.css";
 
 export default function Contact() {
+  const message = encodeURIComponent(
+    "¡Hola, Flat Latte! Me gustaría platicar sobre mi negocio y conocer qué opciones tienen para mí."
+  );
+
+  const whatsappUrl = `https://wa.me/529223400366?text=${message}`;
+
+  const benefits = [
+    "Sin compromiso",
+    "Trato directo",
+    "Precios claros",
+  ];
+
   return (
-    <section id="contact" className="section">
-      <div className="container max-w-3xl">
-        <h2 className="subtitle-left">Hablemos (de tu web, o de café ☕)</h2>
-        <p className="mb-6 max-w-3xl">
-        Queremos conocer tu proyecto y lo qué te gustaría lograr.
-        Cuéntanos un poco y agendemos una charla breve.
-        </p>
-        <div className="flex flex-col sm:flex-row sm:gap-3">
-          <a className="btn btn-primary mb-2 sm:mb-0"
-            href="https://wa.me/529223400366?text=Hola%20%C2%BFMe%20podr%C3%ADas%20dar%20informaci%C3%B3n%20sobre%20..."
-            target="_blank"
-          >
-            <i className="bi bi-whatsapp me-2 text-xl"></i>
-            Escríbenos por whatsapp
-          </a>
+    <section id="contact" className="section bg-[var(--bg)]">
+      <div className="container text-center">
+        <div className="max-w-3xl mx-auto">
 
-          {/* <CalendlyPopup /> */}
-          <CalendlyPopup
-            className="mb-2 sm:mb-0"
-            buttonType="btn-accent" />
+  
 
+          {/* Encabezado */}
+          <h2 className="subtitle mt-6">
+            Hablemos de tu negocio.
+            <span className="block">
+              El café va por nuestra cuenta.
+            </span>
+          </h2>
+
+          {/* Descripción */}
+          <p className="max-w-2xl mx-auto mt-6 leading-relaxed">
+            ¿Tienes una idea o no sabes por dónde empezar?
+            Cuéntanos sobre tu negocio y te ayudamos a
+            encontrar la solución digital que necesitas.
+          </p>
+
+          {/* Botones */}
+          <div className="mt-8 flex flex-col sm:flex-row justify-center items-stretch sm:items-center gap-3">
+
+            <a
+              href={whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn btn-accent text-center"
+            >
+              <i
+                className="bi bi-whatsapp me-2"
+                aria-hidden="true"
+              />
+              Platiquemos por WhatsApp
+            </a>
+
+            <Link
+              href="/precios"
+              className="btn btn-primary text-center"
+            >
+              Cotizar mi proyecto
+            </Link>
+
+          </div>
+
+          {/* Elementos de confianza */}
+          <ul className="mt-6 flex flex-wrap justify-center items-center gap-x-6 gap-y-3">
+            {benefits.map((benefit) => (
+              <li
+                key={benefit}
+                className="flex items-center gap-2 text-sm"
+              >
+                <i
+                  className="bi bi-check2 text-[var(--accent)]"
+                  aria-hidden="true"
+                />
+                {benefit}
+              </li>
+            ))}
+          </ul>
+
+          {/* Alcance geográfico */}
+          <div className="mt-12 pt-6 border-t border-black/10">
+            <p className="text-sm text-neutral-500">
+              <i
+                className="bi bi-cup-hot me-2"
+                aria-hidden="true"
+              />
+              Prometemos responder antes de que se te enfríe el café.
+            </p>
+          </div>
 
         </div>
-        <p className="mt-6 italic text-sm">Prometemos responder antes de que se te enfríe el café.</p>
       </div>
     </section>
-  )
+  );
 }

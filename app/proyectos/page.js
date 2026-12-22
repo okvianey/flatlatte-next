@@ -2,12 +2,16 @@ import { portfolioItems } from "@/assets/portfolio-items";
 import Image from "next/image";
 import Link from "next/link";
 import CardProject from "@/components/ui/CardProject";  
+import { createPageMetadata } from "@/assets/seo";
 
-export const metadata = {
-  title: "Proyectos | Flat Latte",
+export const metadata = createPageMetadata({
+  title: "Proyectos de diseño y desarrollo web",
+
   description:
-    "Conoce las páginas web, catálogos digitales y aplicaciones que hemos desarrollado en Flat Latte."
-};
+    "Conoce los proyectos de Flat Latte: páginas web, catálogos digitales y soluciones para pequeños negocios. Explora ejemplos reales de nuestro trabajo.",
+
+  path: "/proyectos/",
+});
 
 export default function Proyectos() {
   const projects = [...portfolioItems].sort((a, b) => {

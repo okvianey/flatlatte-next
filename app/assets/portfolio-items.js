@@ -45,6 +45,11 @@ export const portfolioItems = [
 
     productId: 'catalogo-whatsapp',
 
+    seoTitle:
+    "Catálogo digital de repostería con pedidos por WhatsApp",
+
+  seoDescription:
+   "Conoce Bocanada, un catálogo digital de repostería desarrollado por Flat Latte para mostrar productos, gestionar pedidos y facilitar las ventas por WhatsApp.",
     showHome: '0',
     showPortfolio: true,
   },
