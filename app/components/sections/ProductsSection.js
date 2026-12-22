@@ -1,8 +1,11 @@
+"use client";
+
+import { usePricing } from "@/components/pricing/PricingProvider";
 import ProductCard from "@/components/ui/ProductCard";
 import Link from "next/link";
-import { products } from "@/assets/products";
 
 export default function ProductsSection() {
+  const { products } = usePricing();
   return (
     <section id="product" className="section">
       <div className="container">

@@ -38,8 +38,6 @@ export default function StructuredData() {
       itemListElement: [
         {
           "@type": "Offer",
-          price: 1900,
-          priceCurrency: "MXN",
 
           itemOffered: {
             "@type": "Service",
@@ -49,8 +47,6 @@ export default function StructuredData() {
         },
         {
           "@type": "Offer",
-          price: 4500,
-          priceCurrency: "MXN",
 
           itemOffered: {
             "@type": "Service",

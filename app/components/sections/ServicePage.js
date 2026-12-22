@@ -1,7 +1,9 @@
+"use client";
+
+import { usePricing } from "@/components/pricing/PricingProvider";
 import Image from "next/image";
 import Link from "next/link";
 
-import { products, mantenimientoPlans } from "@/assets/products";
 import { portfolioItems } from "@/assets/portfolio-items";
 
 import "bootstrap-icons/font/bootstrap-icons.css";
@@ -23,6 +25,7 @@ const normalizePath = (path = "") =>
   path.replace(/\/$/, "");
 
 export default function ServicePage({ content }) {
+  const { products, mantenimientoPlans } = usePricing();
   const selectedProducts = products.filter((product) =>
     content.productTypes.includes(product.type)
   );
@@ -572,7 +575,7 @@ export default function ServicePage({ content }) {
                   </summary>
 
                   <p className="text-sm leading-relaxed mt-4">
-                    {faq.answer}
+                    {faq.answer.replaceAll("$1,900", currency(products.find(p => p.type === "whatsapp").basePrice)).replaceAll("$4,500", currency(products.find(p => p.type === "web").basePrice))}
                   </p>
 
                 </details>

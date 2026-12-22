@@ -5,7 +5,7 @@ export const servicePages = {
     seoTitle: "Diseño de páginas web para negocios en México",
 
     seoDescription:
-      "Creamos páginas web profesionales para pequeños negocios en México. Desde $4,500 MXN, con dominio, alojamiento y conexión con WhatsApp.",
+      "Creamos páginas web profesionales para pequeños negocios en México. Con dominio, alojamiento y conexión con WhatsApp.",
 
     eyebrow: "Páginas web profesionales",
 
@@ -96,7 +96,7 @@ export const servicePages = {
     seoTitle: "Catálogo digital para vender por WhatsApp",
 
     seoDescription:
-      "Crea tu catálogo digital y facilita los pedidos por WhatsApp. Desde $1,900 MXN, sin necesidad de una tienda en línea tradicional.",
+      "Crea tu catálogo digital y facilita los pedidos por WhatsApp. Sin necesidad de una tienda en línea tradicional.",
 
     eyebrow: "Catálogos digitales para WhatsApp",
 
@@ -185,7 +185,7 @@ export const servicePages = {
     seoTitle: "Diseño de páginas web en Coatzacoalcos, Veracruz",
 
     seoDescription:
-      "flat latte es un estudio de desarrollo web en Coatzacoalcos. Creamos páginas web y catálogos digitales para pequeños negocios desde $1,900 MXN.",
+      "flat latte es un estudio de desarrollo web en Coatzacoalcos. Creamos páginas web y catálogos digitales para pequeños negocios.",
 
     eyebrow: "Desarrollo web en Coatzacoalcos",
 

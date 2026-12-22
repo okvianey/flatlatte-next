@@ -1,4 +1,9 @@
-export default function MantenimientoSection({ plans }) {
+"use client";
+
+import { usePricing } from "@/components/pricing/PricingProvider";
+import { formatMXN } from "@/assets/pricing-data.mjs";
+export default function MantenimientoSection() {
+  const { mantenimientoPlans: plans } = usePricing();
   
 
   return (
@@ -30,10 +35,10 @@ export default function MantenimientoSection({ plans }) {
               )}
 
               <p className="text-2xl font-bold">
-                ${plan.price.toLocaleString()} MXN
+                ${formatMXN(plan.price)} MXN
               </p>
               <p className="text-xs text-neutral-500 mt-1 mb-4">
-                Equivalente a ${Math.round(plan.price / 12).toLocaleString()} MXN / mes
+                Equivalente a ${formatMXN(Math.round(plan.price / 12))} MXN / mes
               </p>
 
               <ul className="space-y-2 text-sm text-gray-700">

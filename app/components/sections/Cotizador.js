@@ -1,12 +1,8 @@
 "use client";
 
 import { useState, useMemo, useEffect } from "react";
-import {
-  products,
-  extras,
-  bundles,
-  mantenimientoPlans,
-} from "@/assets/products";
+import { usePricing } from "@/components/pricing/PricingProvider";
+import { selectProduct, togglePack, changeExtra, calculateQuote, refreshSelection } from "@/assets/quote-logic.mjs";
 
 const formatPrice = (value) => value.toLocaleString("en-US");
 
@@ -18,200 +14,21 @@ const extraNames = {
 const extraName = (extra) =>
   extraNames[ extra.id ] || extra.title;
 
-const getBundle = (base) =>
-  bundles.find((b) => b.appliesTo === base.type);
-
-
-// ========================================
-// CAMBIAR PRODUCTO
-// ========================================
-
-function selectProduct(current, product) {
-
-  if (current.base.id === product.id) {
-    return current;
-  }
-
-  return {
-    base: product,
-    selectedExtras: [],
-    bundleActive: false,
-  };
-}
-
-
-// ========================================
-// AGREGAR O QUITAR PACK
-// ========================================
-
-function togglePack(current) {
-
-  const bundle = getBundle(current.base);
-
-  if (!bundle) return current;
-
-  // Quitar únicamente los extras del pack
-  if (current.bundleActive) {
-
-    return {
-      ...current,
-      bundleActive: false,
-      selectedExtras: current.selectedExtras.filter(
-        (extra) => !bundle.extras.includes(extra.id)
-      ),
-    };
-
-  }
-
-  // Obtener los extras incluidos en el pack
-  const bundleExtras = extras.filter(
-    (extra) =>
-      bundle.extras.includes(extra.id) &&
-      extra.availableFor.includes(current.base.type)
-  );
-
-  if (bundleExtras.length !== bundle.extras.length) {
-    return current;
-  }
-
-  // Conservar los extras seleccionados sin duplicarlos
-  const selected = new Map(
-    current.selectedExtras.map((extra) => [
-      extra.id,
-      extra,
-    ])
-  );
-
-  bundleExtras.forEach((extra) =>
-    selected.set(extra.id, extra)
-  );
-
-  return {
-    ...current,
-    bundleActive: true,
-    selectedExtras: [ ...selected.values() ],
-  };
-}
-
-
-// ========================================
-// AGREGAR O QUITAR EXTRA
-// ========================================
-
-function changeExtra(current, extra) {
-
-  if (!extra.availableFor.includes(current.base.type)) {
-    return current;
-  }
-
-  const bundle = getBundle(current.base);
-
-  const exists = current.selectedExtras.some(
-    (e) => e.id === extra.id
-  );
-
-  return {
-    ...current,
-
-    selectedExtras: exists
-      ? current.selectedExtras.filter(
-        (e) => e.id !== extra.id
-      )
-      : [ ...current.selectedExtras, extra ],
-
-    bundleActive:
-      current.bundleActive &&
-        exists &&
-        bundle?.extras.includes(extra.id)
-        ? false
-        : current.bundleActive,
-  };
-}
-
-
-// ========================================
-// CALCULAR COTIZACIÓN
-// ========================================
-
-function calculateQuote(selection) {
-
-  const {
-    base,
-    selectedExtras,
-    bundleActive,
-  } = selection;
-
-  const bundle = getBundle(base);
-
-  const activeBundle =
-    bundleActive &&
-      bundle &&
-      bundle.extras.every((id) =>
-        selectedExtras.some((extra) => extra.id === id)
-      )
-      ? bundle
-      : null;
-
-
-  // Extras que no están incluidos en el pack
-  const additionalExtras = activeBundle
-    ? selectedExtras.filter(
-      (extra) => !activeBundle.extras.includes(extra.id)
-    )
-    : selectedExtras;
-
-
-  // Total de desarrollo
-  const total =
-    base.basePrice +
-    (activeBundle ? activeBundle.bundlePrice : 0) +
-    additionalExtras.reduce(
-      (sum, extra) => sum + extra.price,
-      0
-    );
-
-
-  // Descuento del pack
-  const discountAmount = activeBundle
-    ? activeBundle.originalPrice - activeBundle.bundlePrice
-    : 0;
-
-
-  // Determinar si incluye dominio personalizado
-  const hasCustomDomain =
-    base.type === "web" ||
-    selectedExtras.some(
-      (extra) => extra.id === "domain"
-    );
-
-
-  // Obtener el plan de renovación desde products.js
-  const renewalPlan = hasCustomDomain
-    ? mantenimientoPlans[ 1 ]
-    : mantenimientoPlans[ 0 ];
-
-
-  return {
-    total,
-    discountAmount,
-    originalTotal: total + discountAmount,
-    renewalPlan,
-    hasCustomDomain,
-  };
-}
-
-
 // ========================================
 // COMPONENTE PRINCIPAL
 // ========================================
 
 export default function Cotizador() {
+  const catalog = usePricing();
+  const { products, extras, bundles, status } = catalog;
 
-  const [ selection, setSelection ] = useState({
+  const [ storedSelection, setSelection ] = useState({
     base: products[ 0 ],
     selectedExtras: [],
     bundleActive: false,
   });
+
+  const selection = useMemo(() => refreshSelection(storedSelection, catalog), [storedSelection, catalog]);
 
   const {
     base,
@@ -219,23 +36,23 @@ export default function Cotizador() {
     bundleActive,
   } = selection;
 
-  const bundle = getBundle(base);
+  const bundle = bundles.find((b) => b.appliesTo === base.type);
 
 
   // Eventos
   const handleBaseChange = (product) =>
     setSelection((current) =>
-      selectProduct(current, product)
+      selectProduct(refreshSelection(current, catalog), product)
     );
 
   const handleTogglePack = () =>
     setSelection((current) =>
-      togglePack(current)
+      togglePack(refreshSelection(current, catalog), catalog)
     );
 
   const handleToggleExtra = (extra) =>
     setSelection((current) =>
-      changeExtra(current, extra)
+      changeExtra(refreshSelection(current, catalog), extra, catalog)
     );
 
 
@@ -245,7 +62,7 @@ export default function Cotizador() {
       extras.filter((extra) =>
         extra.availableFor.includes(base.type)
       ),
-    [ base ]
+    [ base, extras ]
   );
 
 
@@ -257,8 +74,8 @@ export default function Cotizador() {
     renewalPlan,
     hasCustomDomain,
   } = useMemo(
-    () => calculateQuote(selection),
-    [ selection ]
+    () => calculateQuote(selection, catalog),
+    [ selection, catalog ]
   );
 
 
@@ -337,6 +154,8 @@ export default function Cotizador() {
 
     `Primer año incluido. Sin cobros automáticos.\n\n` +
 
+    (status !== "live" ? "Importes de referencia; pendientes de confirmar tarifa vigente.\n\n" : "") +
+
     `¿Me confirmas disponibilidad y los siguientes pasos?`
 
   );
@@ -363,6 +182,12 @@ export default function Cotizador() {
           Precio claro, sin letras chiquitas
         </p>
 
+
+        {status !== "live" && (
+          <p role="status" className="text-sm text-neutral-600 text-center">
+            {status === "loading" ? "Consultando tarifas vigentes…" : "Precios de referencia; confirma la tarifa vigente al solicitar tu cotización."}
+          </p>
+        )}
 
         {/* =====================================
             PRODUCTO BASE
@@ -878,7 +703,8 @@ export default function Cotizador() {
 
               <a
 
-                href={`https://wa.me/529223400366?text=${whatsappMessage}`}
+                href={status === "loading" ? undefined : `https://wa.me/529223400366?text=${whatsappMessage}`}
+                aria-disabled={status === "loading"}
 
                 target="_blank"
 

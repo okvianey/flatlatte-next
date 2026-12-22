@@ -1,6 +1,7 @@
 import { Space_Grotesk, DM_Sans } from "next/font/google";
 import "@/globals.css";
 
+import PricingProvider from "@/components/pricing/PricingProvider";
 import AOSProvider from "@/components/ui/AOSProvider";
 
 import HeaderRouter from "@/components/sections/HeaderRouter";
@@ -93,6 +94,7 @@ export default function RootLayout({ children }) {
           ${dmSans.variable} relative`}
       >
 
+        <PricingProvider>
         <HeaderRouter />
 
         <AOSProvider>
@@ -105,6 +107,7 @@ export default function RootLayout({ children }) {
         />
 
         <GoogleAnalytics />
+        </PricingProvider>
 
       </body>
 

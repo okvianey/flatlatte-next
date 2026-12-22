@@ -6,7 +6,7 @@ export const siteConfig = {
   title: "Diseño de páginas web para pequeños negocios",
 
   description:
-    "Creamos páginas web y catálogos para vender por WhatsApp. Proyectos desde $1,900 MXN. Desde Coatzacoalcos, Veracruz, para todo México.",
+    "Creamos páginas web y catálogos para vender por WhatsApp. Desde Coatzacoalcos, Veracruz, para todo México.",
 
   image: "/assets/img/og-flatlatte.jpg",
 };

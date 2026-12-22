@@ -1,3 +1,6 @@
+"use client";
+
+import { usePricing } from "@/components/pricing/PricingProvider";
 import Image from "next/image";
 import Link from "next/link";
 import "bootstrap-icons/font/bootstrap-icons.css";
@@ -5,6 +8,7 @@ import "bootstrap-icons/font/bootstrap-icons.css";
 import imgHero from "@/public/assets/img/hero-flatlatte.webp";
 
 export default function Hero() {
+  const { products } = usePricing();
 
   const whatsappMessage = encodeURIComponent(
     "Hola, me gustaría recibir asesoría sobre qué solución digital necesita mi negocio."
@@ -96,7 +100,7 @@ export default function Hero() {
             <div className="mt-5 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs md:text-sm text-neutral-600">
 
               <span>
-                Desde <strong>$1,900 MXN</strong>
+                Desde <strong>${Math.min(...products.map(product => product.basePrice)).toLocaleString("en-US")} MXN</strong>
               </span>
 
               <span className="hidden sm:inline">·</span>

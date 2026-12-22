@@ -1,3 +1,4 @@
+import { DEFAULT_PRICES, formatMXN } from "./pricing-data.mjs";
 import imgCatalogo from "@/public/assets/img/products/catalogo-whatsapp.webp";
 import imgWeb from "@/public/assets/img/products/pagina-web.webp";
 
@@ -6,8 +7,8 @@ export const products = [
     id: "catalogo-whatsapp",
     name: "Catálogo de Ventas por WhatsApp",
     emoji: "📱",
-    price: "Desde $1,900 MXN",
-    basePrice: 1900,
+    price: `Desde $${formatMXN(DEFAULT_PRICES["product:catalogo-whatsapp"])} MXN`,
+    basePrice: DEFAULT_PRICES["product:catalogo-whatsapp"],
     image: imgCatalogo,
     audience: "Para negocios que venden por WhatsApp",
 
@@ -32,7 +33,7 @@ export const products = [
     ],
 
     renewalNote:
-      "Renovación del enlace flat latte: $400 MXN al año, a partir del segundo año. Sin cobros automáticos.",
+      `Renovación del enlace flat latte: $${formatMXN(DEFAULT_PRICES["renewal:flatlatte"])} MXN al año, a partir del segundo año. Sin cobros automáticos.`,
 
     cta: "Quiero mi catálogo",
     ejemplo: "https://bocanada.flatlatte.com/",
@@ -44,8 +45,8 @@ export const products = [
     id: "web-google-negocio",
     name: "Página Web Profesional + Google",
     emoji: "🌐",
-    price: "Desde $4,500 MXN",
-    basePrice: 4500,
+    price: `Desde $${formatMXN(DEFAULT_PRICES["product:web-google-negocio"])} MXN`,
+    basePrice: DEFAULT_PRICES["product:web-google-negocio"],
     image: imgWeb,
     audience: "Para negocios que buscan crecer",
 
@@ -68,7 +69,7 @@ export const products = [
     ],
 
     renewalNote:
-      "Renovación del dominio y hospedaje: $1,600 MXN al año, a partir del segundo año. Sin cobros automáticos.",
+      `Renovación del dominio y hospedaje: $${formatMXN(DEFAULT_PRICES["renewal:custom"])} MXN al año, a partir del segundo año. Sin cobros automáticos.`,
 
     cta: "Quiero mi página web",
     ejemplo: "https://www.spanishwithmonse.com/",
@@ -87,7 +88,7 @@ export const extras = [
     title: "Escribimos los textos por ti",
     description:
       "Redactamos los textos de tu página para explicar claramente qué vendes y cómo contactarte.",
-    price: 1200,
+    price: DEFAULT_PRICES["extra:copy"],
     level: "quick",
     availableFor: [ "web", "whatsapp" ],
   },
@@ -96,7 +97,7 @@ export const extras = [
     title: "Tu negocio aparece en Google",
     description:
       "Configuramos tu perfil para que más personas te encuentren cuando buscan tu servicio.",
-    price: 1200,
+    price: DEFAULT_PRICES["extra:optimizacion-seo"],
     level: "quick",
     availableFor: [ "whatsapp" ],
   },
@@ -105,7 +106,7 @@ export const extras = [
     title: "Recibir pedidos fácilmente",
     description:
       "Recibe pedidos en tu WhatsApp, de forma ordenada y fácil para ti y tus clientes.",
-    price: 1200,
+    price: DEFAULT_PRICES["extra:orders"],
     level: "quick",
     availableFor: [ "web" ],
   },
@@ -132,7 +133,7 @@ export const extras = [
     icon: "bi-pencil-square",
     title: "Dominio (tunegocio.com) + Hospedaje",
     description: "Tu marca con nombre profesional.",
-    price: 1550,
+    price: DEFAULT_PRICES["extra:domain"],
     availableFor: [ "whatsapp" ],
   },
   {
@@ -140,7 +141,7 @@ export const extras = [
     title: "Agenda que se llena sola",
     description:
       "Configuras tus horarios una vez y las reservas se acomodan automáticamente sin ajustes manuales.",
-    price: 2000,
+    price: DEFAULT_PRICES["extra:agenda"],
     availableFor: [ "web" ],
   },
 ];
@@ -151,7 +152,7 @@ export const extras = [
 export const mantenimientoPlans = [
   {
     title: "Enlace Flatlatte",
-    price: 400,
+    price: DEFAULT_PRICES["renewal:flatlatte"],
     features: [
       "Enlace activo (tumarca.flatlatte.com)",
       "Mantenimiento técnico",
@@ -160,7 +161,7 @@ export const mantenimientoPlans = [
   },
   {
     title: "Enlace personalizado",
-    price: 1600,
+    price: DEFAULT_PRICES["renewal:custom"],
     features: [
       "Dominio (tunegocio.com) y hospedaje",
       "Mantenimiento técnico",
@@ -179,8 +180,8 @@ export const bundles = [
     subtitle: "Todo lo que la mayoría de negocios agrega después",
     appliesTo: "web",
     extras: [ "copy", "orders" ],
-    originalPrice: 2400,
-    bundlePrice: 1990,
+    originalPrice: DEFAULT_PRICES["extra:copy"] + DEFAULT_PRICES["extra:orders"],
+    bundlePrice: DEFAULT_PRICES["bundle:autonomo"],
     highlight: true
   },
   {
@@ -189,8 +190,8 @@ export const bundles = [
     subtitle: "Optimizado para que más personas te encuentren en Google",
     appliesTo: "whatsapp",
     extras: [ "copy", "optimizacion-seo", "domain" ],
-    originalPrice: 3950,
-    bundlePrice: 2400,
+    originalPrice: DEFAULT_PRICES["extra:copy"] + DEFAULT_PRICES["extra:optimizacion-seo"] + DEFAULT_PRICES["extra:domain"],
+    bundlePrice: DEFAULT_PRICES["bundle:mas-alcance"],
     highlight: true
   },
 ];

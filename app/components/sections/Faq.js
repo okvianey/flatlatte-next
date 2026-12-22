@@ -1,6 +1,9 @@
-import { products, mantenimientoPlans } from "@/assets/products";
+"use client";
+
+import { usePricing } from "@/components/pricing/PricingProvider";
 
 export default function Faq() {
+  const { products, mantenimientoPlans } = usePricing();
 
   const catalogo = products.find(
     (product) => product.type === "whatsapp"
