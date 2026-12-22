@@ -27,14 +27,14 @@ export default function Okvianey() {
       description: "Producimos música mapachosa",
       emoji: "🎚️"
     },
-    // {
-    //   href: "https://flatlatte.com/",
-    //   image: "/assets/img/flatlatte.webp",
-    //   alt: "Flat Latte",
-    //   text: "Flat Latte",
-    //   description: "Sitios Web para cafeterías",
-    //   emoji: "💻"
-    // },
+    {
+      href: "https://flatlatte.com/",
+      image: "/assets/img/flatlatte.webp",
+      alt: "Flat Latte",
+      text: "Flat Latte",
+      description: "Sitios Web para cafeterías",
+      emoji: "💻"
+    },
     
     {
       href: "https://www.instagram.com/okvianey",
@@ -67,18 +67,13 @@ export default function Okvianey() {
           {/* About Section */}
           <div className="bg-white rounded-xl shadow-sm p-6 mb-8">
             <h1 className="text-2xl font-bold text-gray-800 mb-2">Hola, soy Vianey.</h1>
-            {/* <h3 className="text-md font-bold text-gray-800 mb-4 flex items-center">
-                  Sobre mí
-                </h3> */}
+    
             <div className="text-gray-700 text-sm space-y-3">
               <p>
-                Después de dejar la carrera de ingeniería química para estudiar producción musical, durante mucho tiempo me frustré por tener intereses tan distintos.
-                </p>
-              <p>
-                Hoy uso esa combinación de intereses como fortaleza. Combino mi formación como comunicóloga con mi experiencia en desarrollo web y producción multimedia para transformar temas complejos en experiencias de aprendizaje claras, prácticas y adaptadas a las necesidades de cada grupo.
+                   Soy comunicóloga y combino el diseño instruccional, el desarrollo web y la producción multimedia para hacer del aprendizaje algo sencillo, práctico y creativo.
               </p>
               <p>
-                Cuando no estoy diseñando un curso, me encuentras con mi laptop tomando café y produciendo música para el <strong>Mapache Intelectual</strong>.
+                Cuando no estoy diseñando cursos, ando tomando café, escribiendo código para <strong>Flat Latte</strong> o haciendo música con el <strong>mapache intelectual</strong>.
               </p>
 
             </div>

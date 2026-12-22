@@ -1,36 +1,63 @@
-import Image from "next/image"
-import Link from "next/link"
-import imgHero from "@/public/assets/img/flatlatte-v.webp"
+import Image from "next/image";
+import Link from "next/link";
+import imgHero from "@/public/assets/img/flatlatte-v.webp";
 
-export default function Hero(){
+export default function Hero() {
   return (
-    <section className="pb-10 xl:pb-24 bg-[var(--bg)] h-screen flex items-end">
-      <div className="container flex flex-col md:flex-row justify-center lg:justify-center gap-4">
-        <div className="flex-2 md:flex-1">
-          <h1 className="text-6xl sm:text-8xl tracking-tight">
-            Tu cafetería tiene algo que debe ser visto.
+    <section className="bg-[var(--bg)] pt-28 pb-12 lg:pt-32 lg:pb-20 xl:min-h-[90svh] flex items-center">
+      <div className="container grid grid-cols-1 lg:grid-cols-2 items-center gap-10 lg:gap-12">
+
+        {/* Contenido */}
+        <div>
+
+          <h1 className="text-4xl sm:text-6xl xl:text-7xl tracking-tight leading-[1.05]">
+            Tu negocio tiene algo que merece ser visto
           </h1>
-          <p className="mt-4 max-w-xl text-md md:text-lg leading-6">
-            Soluciones simples para emprendedores.
+
+          <p className="mt-5 max-w-xl text-base md:text-lg leading-relaxed">
+            Creamos páginas web y catálogos digitales para que
+            tus clientes conozcan tus productos, te encuentren
+            en Google y te contacten por WhatsApp.
           </p>
 
-          <div className="mt-6 flex-col sm:flex sm:flex-row sm:gap-3">
-            <Link href="/#product" className="btn btn-primary mb-2 sm:mb-0 w-9/12 sm:w-auto">Ver lo que hacemos</Link>
-            {/* <Link href="/#contact" className="btn btn-accent w-9/12 sm:w-auto">Agendar una charla</Link> */}
+          {/* Botones */}
+          <div className="mt-8 flex flex-col sm:flex-row gap-3">
+
+            <Link
+              href="/#product"
+              className="btn btn-primary w-full sm:w-auto text-center"
+            >
+              Ver soluciones
+            </Link>
+
+            <Link
+              href="/proyectos/"
+              className="btn btn-accent w-full sm:w-auto text-center"
+            >
+              Ver proyectos
+            </Link>
+
           </div>
+
+          {/* Información comercial */}
+          <p className="mt-5 text-sm opacity-70">
+            Desde $1,900 MXN · Sin mensualidades obligatorias
+          </p>
         </div>
 
-        <div className="flex-1 relative hidden lg:block w-full rounded-lg">
+        {/* Imagen */}
+        <div className="relative w-full aspect-[4/3] lg:aspect-[4/5] xl:aspect-square rounded-lg overflow-hidden shadow-sm">
           <Image
             src={imgHero}
-            alt="hero flatlatte"
+            alt="Flat Latte, estudio de desarrollo web para pequeños negocios"
             fill
-            className="rounded-lg shadow object-cover"
+            loading="eager"
+            sizes="(max-width: 1023px) 100vw, 50vw"
+            className="object-cover"
           />
-
         </div>
-       
+
       </div>
     </section>
-  )
+  );
 }

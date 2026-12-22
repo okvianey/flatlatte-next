@@ -4,26 +4,31 @@ import { products } from "@/assets/products";
 
 export default function ProductsSection() {
   return (
-    <section id="product" className="py-20">
-      <div className="max-w-6xl mx-auto px-4">
-        <header className="mb-12 text-center">
+    <section id="product" className="section">
+      <div className="container">
+        <header className="text-center max-w-3xl mx-auto mb-12">
           <h2 className="subtitle">
-            Soluciones claras para vender en línea
+            La solución que tu negocio necesita, sin pagar de más.
           </h2>
-          <p className="text-neutral-600 max-w-2xl mx-auto">
-            Elige la opción que mejor se adapte a tu negocio. Sin planes confusos,
-            ni letras chiquitas.
-          </p>
         </header>
 
-        <div className="grid md:grid-cols-2 gap-8">
+        <div className="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
           {products.map((product) => (
             <ProductCard key={product.id} {...product} />
           ))}
         </div>
-        <div className="text-center mt-12">
-          <Link href="/precios" className="btn btn-accent">
-            Cotizar mi proyecto ahora
+        {/* Acceso al cotizador */}
+        <div className="mt-10 md:mt-12 text-center max-w-xl mx-auto">
+          <h3 className="text-lg font-semibold mb-3">
+            ¿Necesitas algo más personalizado?
+          </h3>
+
+          <p className="text-sm text-neutral-600 mb-5">
+            Configura tu proyecto y conoce el precio antes de contratar.
+          </p>
+
+          <Link href="/precios/#cotizador" className="btn btn-accent">
+            Personalizar mi proyecto
           </Link>
         </div>
 

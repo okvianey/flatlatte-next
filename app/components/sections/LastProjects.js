@@ -1,46 +1,97 @@
-import { portfolioItems } from "@/assets/portfolio-items"
-import Link from "next/link"
-import Image from "next/image"
+import { portfolioItems } from "@/assets/portfolio-items";
+import Link from "next/link";
+import Image from "next/image";
 
 export default function LastProjects() {
-
-  const showProjects = portfolioItems.filter((item) => item.showHome.length > 0)
+  const showProjects = portfolioItems
+    .filter((item) => item.showHome?.length > 0)
+    .sort((a, b) => Number(a.showHome) - Number(b.showHome));
 
   return (
     <section id="last-projects" className="section">
       <div className="container">
-        <h2 className="subtitle">Proyectos recién molidos ☕</h2>
-        <p className="mt-6 mb-6 text-start md:text-center">
-          	Mira algunos de los Flat Lattes que hemos preparado.
-        </p>
+
+        {/* Encabezado */}
+        <header className="text-center max-w-3xl mx-auto mb-10">
+          <h2 className="subtitle">
+            Proyectos recién molidos ☕
+          </h2>
+
+          <p className="mt-4 text-neutral-600">
+            Cada negocio es diferente. Descubre cómo convertimos
+            sus necesidades en soluciones digitales.
+          </p>
+        </header>
+
+        {/* Proyectos */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {showProjects.map((it)=>(
+
+          {showProjects.map((it) => (
             <Link
-              key={it.title}
+              key={it.href}
               href={it.href}
-              className="block bg-white rounded overflow-hidden shadow group transition ease-in-out duration-300 transform hover:scale-[1.03]"
+              className="group h-full flex flex-col bg-white border border-neutral-200 rounded-2xl overflow-hidden p-4 transition-all duration-300 hover:shadow-lg"
             >
-              <div
-                className="relative h-100 group filter-none sm:filter saturate-50 group-hover:filter-none"
-              >
+
+              {/* Imagen */}
+              <div className="relative w-full aspect-[5/3] rounded-xl overflow-hidden bg-neutral-100">
                 <Image
-                  src={it.img}
-                  alt="img portfolio"
+                  src={it.homeImage || it.img}
+                  alt={`Proyecto ${it.title} desarrollado por Flat Latte`}
                   fill
-                  className="object-cover"
-                />  
+                  sizes="(max-width: 767px) 100vw, 33vw"
+                  className={`${
+                    it.homeImageFit === "contain"
+                      ? "object-contain"
+                      : "object-cover"
+                  } transition-transform duration-500 group-hover:scale-[1.04]`}
+                />
               </div>
-              <div className="p-4">
-                <h3 className="font-semibold">{it.title}</h3>
-                <div className="text-xs text-[var(--accent)]">{it.type}</div>
+
+              {/* Información */}
+              <div className="pt-5 px-1 pb-2 flex flex-col flex-1">
+
+                <p className="text-xs text-[var(--accent)] mb-2">
+                  {it.category || it.type}
+                </p>
+
+                <h3 className="text-xl font-semibold mb-3">
+                  {it.title}
+                </h3>
+
+                <p className="text-sm text-neutral-600 leading-relaxed mb-5">
+                  {it.description}
+                </p>
+
+                <div className="mt-auto flex items-center gap-2 text-sm font-medium">
+                  Ver proyecto
+
+                  <span
+                    aria-hidden="true"
+                    className="transition-transform group-hover:translate-x-1"
+                  >
+                    →
+                  </span>
+                </div>
+
               </div>
+
             </Link>
           ))}
+
         </div>
-        <div className="mt-8 text-center">
-          <Link href="/proyectos" className="btn btn-primary">Ver más</Link>
+
+        {/* Portafolio completo */}
+        <div className="mt-10 text-center">
+          <Link
+            href="/proyectos/"
+            className="btn btn-primary"
+          >
+            Ver todos los proyectos
+          </Link>
         </div>
+
       </div>
     </section>
-  )
+  );
 }

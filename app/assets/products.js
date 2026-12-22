@@ -1,3 +1,6 @@
+import imgCatalogo from "@/public/assets/img/products/catalogo-whatsapp.webp";
+import imgWeb from "@/public/assets/img/products/pagina-web.webp";
+
 export const products = [
   {
     id: "catalogo-whatsapp",
@@ -5,56 +8,80 @@ export const products = [
     emoji: "📱",
     price: "Desde $1,900 MXN",
     basePrice: 1900,
-    tagline: 'Listo para empezar a vender en 48 horas',
+    image: imgCatalogo,
+    audience: "Para negocios que venden por WhatsApp",
+
+    tagline: "Tu catálogo digital listo en 48 horas",
+
     reassurance: [
-      'Pago único',
-      'Ideal para empezar rápido'
+      "Pago único de desarrollo",
+      "Sin necesidad de una tienda en línea"
     ],
+
     description:
-      "La forma más simple de mostrar tus productos y vender directo por WhatsApp.",
+      "Comparte tus productos en un solo enlace y facilita que tus clientes hagan pedidos por WhatsApp, sin complicarte con una tienda en línea tradicional.",
+
     features: [
       "Hasta 2 secciones",
       "Catálogo con hasta 10 productos",
       "Botón directo a WhatsApp",
-      "Dominio gratuito (tunegocio.flatlatte.com)",
+      "Subdominio Flat Latte incluido el primer año",
       // "Entrega en 48 horas",
       "2 revisiones incluidas",
       // "Video tutorial"
     ],
-    cta: "Quiero vender por WhatsApp",
+
+    renewalNote:
+      "Renovación del enlace Flat Latte: $400 MXN al año, a partir del segundo año. Sin cobros automáticos.",
+
+    cta: "Quiero mi catálogo",
     ejemplo: "https://bocanada.flatlatte.com/",
-    type: 'whatsapp',
+    type: "whatsapp",
     highlight: true
   },
+
   {
     id: "web-google-negocio",
     name: "Página Web Profesional + Google",
     emoji: "🌐",
     price: "Desde $4,500 MXN",
     basePrice: 4500,
-    tagline: 'Tu negocio visible y confiable todos los días',
+    image: imgWeb,
+    audience: "Para negocios que buscan crecer",
+
+    tagline: "Tu negocio con presencia propia en internet",
+
     reassurance: [
-      'Pago único',
-      'Presencia profesional'
+      "Pago único de desarrollo",
+      "Dominio propio incluido"
     ],
+
     description:
-      "Una página profesional para que tu negocio se vea confiable, aparezca en Google y reciba clientes todos los días.",
+      "Dale a tu negocio un espacio propio en internet para mostrar tus servicios, generar confianza y facilitar que nuevos clientes te encuentren.",
+
     features: [
       "Hasta 5 secciones",
       "Perfil de Google optimizado",
       "Conexión con WhatsApp",
-      "Hosting + dominio por 1 año**",
+      "Dominio y hospedaje incluidos por 1 año",
       "3 revisiones incluidas"
     ],
-    cta: "Quiero presencia profesional",
+
+    renewalNote:
+      "Renovación del dominio y hospedaje: $1,600 MXN al año, a partir del segundo año. Sin cobros automáticos.",
+
+    cta: "Quiero mi página web",
     ejemplo: "https://www.spanishwithmonse.com/",
-    type: 'web',
+    type: "web",
     highlight: false
   }
 ];
 
+
+// EXTRAS
+
 export const extras = [
-  // 🧩 Extras rápidos 
+  // 🧩 Extras rápidos
   {
     id: "copy",
     title: "Escribimos los textos por ti",
@@ -119,48 +146,51 @@ export const extras = [
 ];
 
 
-  export const mantenimientoPlans = [
-    {
-      title: "Enlace Flatlatte",
-      price: 400,
-      features: [
-        "Enlace activo (tumarca.flatlatte.com)",
-        "Mantenimiento técnico",
-        "Respaldo de seguridad",
-      ]
-    },
-    {
-      title: "Enlace personalizado",
-      price: 1600,
-      features: [
-        "Dominio (tunegocio.com) y hospedaje",
-        "Mantenimiento técnico",
-        "Respaldo de seguridad"
-      ]
-    }
-  ];
+// RENOVACIÓN ANUAL
+
+export const mantenimientoPlans = [
+  {
+    title: "Enlace Flatlatte",
+    price: 400,
+    features: [
+      "Enlace activo (tumarca.flatlatte.com)",
+      "Mantenimiento técnico",
+      "Respaldo de seguridad",
+    ]
+  },
+  {
+    title: "Enlace personalizado",
+    price: 1600,
+    features: [
+      "Dominio (tunegocio.com) y hospedaje",
+      "Mantenimiento técnico",
+      "Respaldo de seguridad"
+    ]
+  }
+];
+
+
+// BUNDLES
 
 export const bundles = [
   {
-    id: 'autonomo',
-    title: 'Pack Negocio Profesional',
-    subtitle: 'Todo lo que la mayoría de negocios agrega después',
-    appliesTo: 'web',
-    extras: ['copy', 'orders'],
+    id: "autonomo",
+    title: "Pack Negocio Profesional",
+    subtitle: "Todo lo que la mayoría de negocios agrega después",
+    appliesTo: "web",
+    extras: ["copy", "orders"],
     originalPrice: 2400,
     bundlePrice: 1990,
     highlight: true
   },
   {
-    id: 'mas-alcance',
-    title: 'Más Alcance',
-    subtitle: 'Optimizado para que más personas te encuentren en Google',
-    appliesTo: 'whatsapp',
-    extras: ['copy', 'optimizacion-seo', 'domain'],
+    id: "mas-alcance",
+    title: "Más Alcance",
+    subtitle: "Optimizado para que más personas te encuentren en Google",
+    appliesTo: "whatsapp",
+    extras: ["copy", "optimizacion-seo", "domain"],
     originalPrice: 3950,
     bundlePrice: 2400,
     highlight: true
   },
-
 ];
-

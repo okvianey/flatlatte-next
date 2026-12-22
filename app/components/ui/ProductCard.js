@@ -1,63 +1,115 @@
 import Link from "next/link";
+import Image from "next/image";
 
 export default function ProductCard({
   name,
-  price,
+  basePrice,
+  audience,
   description,
   features,
+  renewalNote,
   cta,
   ejemplo,
-  highlight,
+  image,
 }) {
-
   const message = encodeURIComponent(
-    "Hola, quiero información sobre el servicio de " + name
+    `Hola, quiero información sobre el servicio de ${name}`
   );
 
   return (
-    <div className={'rounded-2xl border p-6 flex flex-col justify-between bg-white'}>
+    <article className="h-full p-5 md:p-6 rounded-2xl border border-neutral-200 bg-white flex flex-col gap-5">
+
+      {/* Imagen del producto */}
+      <div className="relative w-full aspect-[5/3] rounded-xl overflow-hidden">
+        <Image
+          src={image}
+          alt={name}
+          fill
+          sizes="(max-width: 767px) 100vw, 50vw"
+          className="object-cover"
+        />
+      </div>
+
+      {/* Público objetivo */}
+      <p className="text-sm text-neutral-500">
+        {audience}
+      </p>
+
+      {/* Nombre */}
+      <h3 className="text-xl md:text-2xl font-semibold tracking-tight">
+        {name}
+      </h3>
+
+      {/* Descripción */}
+      <p className="text-neutral-600 leading-relaxed">
+        {description}
+      </p>
+
+      {/* Precio */}
       <div>
-        {highlight && (
-          <span className="inline-block mb-3 text-xs px-3 py-1 rounded-[2px] bg-[var(--accent)] text-white">
-            Ideal para empezar
+        <div className="flex items-baseline gap-1.5">
+          <span className="text-3xl md:text-4xl font-semibold tracking-tight">
+            ${basePrice.toLocaleString("en-US")}
           </span>
-        )}
 
-        <h3 className="text-2xl font-semibold mb-2">{name}</h3>
+          <span className="text-sm font-medium">
+            MXN
+          </span>
+        </div>
 
-        <p className="mb-4">{description}</p>
-
-        <p className="text-xl font-semibold mb-4">{price}</p>
-
-        <ul className="space-y-2 text-sm mb-6">
-          {features.map((feature, index) => (
-            <li key={index} className="flex gap-2">
-              <span>✔</span>
-              <span>{feature}</span>
-            </li>
-          ))}
-        </ul>
-      </div>
-      <div className="flex w-full items-center">
-        <Link
-          href={ejemplo}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="btn btn-primary text-center me-4"
-        >
-          Ver ejemplo
-        </Link>
-        <a
-          href={`https://wa.me/529223400366?text=${message}`}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="btn btn-accent text-center"
-        >
-          {cta}
-        </a>
+        <p className="mt-2 text-sm text-neutral-500">
+          Precio base de desarrollo
+        </p>
       </div>
 
-    </div>
+      <hr className="border-neutral-200" />
+
+      {/* Características */}
+      <ul className="space-y-3 text-sm flex-1">
+        {features.map((feature, index) => (
+          <li
+            key={index}
+            className="flex items-start gap-3"
+          >
+            <span
+              className="text-[var(--accent)] font-semibold"
+              aria-hidden="true"
+            >
+              ✓
+            </span>
+
+            <span>{feature}</span>
+          </li>
+        ))}
+      </ul>
+
+      {/* Renovación */}
+      <div className="pt-4 border-t border-neutral-200">
+        <p className="text-xs text-neutral-500 leading-relaxed">
+          {renewalNote}
+        </p>
+      </div>
+
+      {/* Botón principal */}
+      <a
+        href={`https://wa.me/529223400366?text=${message}`}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="btn btn-primary text-center w-full"
+      >
+        {cta}
+      </a>
+
+      {/* Vista del proyecto */}
+      <Link
+        href={ejemplo}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="text-sm text-center font-medium underline underline-offset-4 hover:opacity-70 transition"
+      >
+        Ver ejemplo funcionando
+      </Link>
+
+    </article>
   );
 }
-

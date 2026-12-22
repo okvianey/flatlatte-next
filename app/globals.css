@@ -14,44 +14,86 @@
   --coffee-dark: #654321;
   --surface-muted: #f1f1f1;
 }
+
 @theme {
   --subtitle: var(--subtitle);
   --color-bg-light: var(--bg);
   --color-text-default: var(--text-default);
   --color-surface-muted: var(--surface-muted);
 }
+
+/* ===== FONT THEME ===== */
+@theme inline {
+  --font-sans: var(--font-body);
+  --font-heading: var(--font-display);
+}
+
 /* ===== BASE STYLES ===== */
 html, body, #__next {
   height: 100%;
 }
 
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 90px;
+}
+
 body {
-  @apply font-mono font-normal text-lg bg-[var(--bg)] text-[var(--text-default)];
+  @apply font-sans font-normal text-lg bg-[var(--bg)] text-[var(--text-default)];
 }
 
 a {
-  @apply font-mono font-thin text-[var(--text-default)];
+  @apply text-[var(--text-default)];
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: var(--font-body), sans-serif;
 }
 
 /* ===== TYPOGRAPHY ===== */
-h1, h2, h3, h4 {
-  font-family: 'Mona Sans', sans-serif;
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display), sans-serif;
   color: var(--text-default);
   font-weight: 600;
 }
+
+.brand {
+  font-family: var(--font-display), sans-serif;
+  font-weight: 700;
+  font-size: 1.5rem;
+  letter-spacing: -0.055em;
+  line-height: 1;
+}
+
+.main-title,
+.title,
+.subtitle,
+.subtitle-left,
+.subtitle-cotizador {
+  font-family: var(--font-display), sans-serif;
+}
+
 .main-title {
   @apply mb-6 mx-auto max-w-2xl text-5xl md:text-6xl font-bold;
 }
+
 .title {
   @apply mb-6 mx-auto max-w-2xl text-4xl md:text-5xl font-bold;
 }
+
 .subtitle {
   @apply mb-4 mx-auto max-w-2xl text-4xl md:text-5xl;
 }
+
 .subtitle-left {
   @apply mb-4 text-4xl md:text-5xl text-left;
-} 
-.subtitle-cotizador h2, .subtitle-cotizador span {
+}
+
+.subtitle-cotizador h2, 
+.subtitle-cotizador span {
   @apply text-xl font-semibold;
 }
 
@@ -67,6 +109,7 @@ h1, h2, h3, h4 {
 .box-blanca {
   @apply p-6 bg-white rounded shadow text-center;
 }
+
 ::selection {
   @apply bg-yellow-200;
 }
@@ -74,12 +117,14 @@ h1, h2, h3, h4 {
 /* ===== BUTTONS - VERSIÓN MEJORADA ===== */
 .btn {
   @apply inline-block border-2 text-sm font-medium transition-all duration-300 rounded-[2px] px-8 py-3 relative overflow-hidden hover:bg-[var(--text-default)] hover:text-white;
+
+  font-family: var(--font-body), sans-serif;
 }
 
 /* Botón primario - estilo outline */
 .btn-primary {
   @apply relative bg-transparent border-[var(--text-default)] text-[var(--text-default)] hover:bg-[var(--text-default)] hover:text-white;
-  }
+}
 
 /* Botón de acento - estilo sólido */
 .btn-accent {
@@ -103,8 +148,9 @@ h1, h2, h3, h4 {
 
 /* Botón primario - estilo outline con animación de relleno de izquierda a derecha */
 .btn-animation {
-  @apply bg-transparent border-[var(--text-default)] text-[var(--text-default)] hover:before:w-full hover:text-white ;
+  @apply bg-transparent border-[var(--text-default)] text-[var(--text-default)] hover:before:w-full hover:text-white;
 }
+
 .btn-animation::before {
   content: '';
   @apply absolute top-0 left-0 w-0 h-full bg-[var(--text-default)] transition-all ease-out duration-300 -z-10;
@@ -120,7 +166,6 @@ h1, h2, h3, h4 {
   @apply block bg-green-500 text-white px-8 py-4 rounded-[2px] hover:bg-green-600 transition-colors w-full text-center;
 }
 
-
 /* ===== ANIMATIONS ===== */
 @keyframes highlight {
   from { width: 0; }
@@ -132,6 +177,7 @@ h1, h2, h3, h4 {
 }
 
 /* ===== COMPONENTES ESPECÍFICOS ===== */
+
 /* Calendly */
 .calendly-inline-widget {
   min-width: 320px;
@@ -171,11 +217,11 @@ h1, h2, h3, h4 {
   .pricing-item {
     @apply p-6;
   }
-  
+
   .btn {
     @apply px-6 py-2.5 text-xs;
   }
-  
+
   h2 {
     @apply text-3xl;
   }
@@ -185,7 +231,7 @@ h1, h2, h3, h4 {
   .container {
     @apply px-4;
   }
-  
+
   .section {
     @apply py-16;
   }
