@@ -77,6 +77,7 @@ export default function Hero() {
                 target="_blank"
                 rel="noopener noreferrer"
                 className="btn btn-primary text-center"
+                data-analytics-location="hero"
               >
 
                 <i

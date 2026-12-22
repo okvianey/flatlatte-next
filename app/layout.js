@@ -5,6 +5,8 @@ import AOSProvider from "@/components/ui/AOSProvider";
 import Header from "@/components/sections/Header";
 import Footer from "@/components/sections/Footer";
 import { siteConfig } from "@/assets/seo";
+import GoogleAnalytics
+  from "@/components/analytics/GoogleAnalytics";
 
 const spaceGrotesk = Space_Grotesk({
   subsets: ["latin"],
@@ -78,11 +80,11 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html
-      lang="es-MX"
-      className={`${spaceGrotesk.variable} ${dmSans.variable}`}
-    >
-      <body className="relative">
+    <html lang="es">
+
+      <body
+        className={`${spaceGrotesk.variable} ${dmSans.variable} relative`}
+      >
 
         <Header />
 
@@ -92,7 +94,10 @@ export default function RootLayout({ children }) {
 
         <Footer />
 
+        <GoogleAnalytics />
+
       </body>
+
     </html>
   );
 }

@@ -1,6 +1,10 @@
 import "bootstrap-icons/font/bootstrap-icons.css";
+
 import Link from "next/link";
 import ButtonHighlight from "../ui/ButtonHighlight";
+
+import AnalyticsPreferences
+  from "@/components/analytics/AnalyticsPreferences";
 
 export default function Footer() {
 
@@ -50,12 +54,14 @@ export default function Footer() {
         <div className="grid grid-cols-2 lg:grid-cols-[2fr_1.5fr_1fr] gap-8 lg:gap-12">
 
           {/* Identidad de marca */}
+
           <div className="col-span-2 lg:col-span-1 text-center lg:text-left">
 
             <Link
               href="/"
               className="font-bold relative inline-block group py-1"
             >
+
               <h4 className="brand relative z-10">
                 Flat Latte
               </h4>
@@ -68,11 +74,12 @@ export default function Footer() {
 
             </Link>
 
-            <p className="text-sm leading-relaxed mt-4 max-w-xs mx-auto sm:mx-0">
+            <p className="text-sm leading-relaxed mt-4 max-w-xs mx-auto lg:mx-0">
               Soluciones digitales para pequeños negocios.
             </p>
 
             {/* WhatsApp */}
+
             <div className="mt-4">
 
               <a
@@ -81,7 +88,9 @@ export default function Footer() {
                 rel="noopener noreferrer"
                 aria-label="Contactar a Flat Latte por WhatsApp"
                 className="relative inline-block group text-2xl"
+                data-analytics-location="footer"
               >
+
                 <i
                   className="bi bi-whatsapp relative z-10 py-1 px-2"
                   aria-hidden="true"
@@ -96,6 +105,7 @@ export default function Footer() {
           </div>
 
           {/* Soluciones */}
+
           <nav aria-label="Servicios de Flat Latte">
 
             <h4 className="text-base font-semibold mb-4">
@@ -119,6 +129,7 @@ export default function Footer() {
           </nav>
 
           {/* Información de Flat Latte */}
+
           <nav aria-label="Información de Flat Latte">
 
             <h4 className="text-base font-semibold mb-4">
@@ -144,11 +155,14 @@ export default function Footer() {
         </div>
 
         {/* Información inferior */}
+
         <div className="border-t border-black/10 mt-10 pt-5 flex flex-col md:flex-row items-center justify-between gap-3 text-xs opacity-70">
 
           <p>
             © {new Date().getFullYear()} Flat Latte.
           </p>
+
+          <AnalyticsPreferences />
 
           <p>
             Desde Veracruz para todo México.

@@ -44,6 +44,8 @@ export default function Contact() {
               target="_blank"
               rel="noopener noreferrer"
               className="btn btn-accent text-center"
+              data-analytics-location="contact"
+
             >
               <i
                 className="bi bi-whatsapp me-2"
