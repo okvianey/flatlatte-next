@@ -1,4 +1,5 @@
 import "bootstrap-icons/font/bootstrap-icons.css";
+import BrandIcon from "@/components/ui/BrandIcon";
 
 /* ========================================
    SEO
@@ -8,7 +9,7 @@ export const metadata = {
   title: "Programa de colaboradores",
 
   description:
-    "Ofrece páginas web y catálogos digitales bajo tu propia marca. Amplía tus servicios con el programa de colaboradores de Flat latte sin necesidad de programar.",
+    "Ofrece páginas web y catálogos digitales bajo tu propia marca. Amplía tus servicios con el programa de colaboradores de flat latte sin necesidad de programar.",
 
   alternates: {
     canonical: "/socios/",
@@ -170,7 +171,7 @@ const roles = [
   },
   {
     icon: "bi-code-slash",
-    title: "Flat latte se encarga de",
+    title: "flat latte se encarga de",
     description: "La parte técnica de cada proyecto.",
     items: [
       "Evaluar la viabilidad del proyecto",
@@ -206,7 +207,7 @@ const faqs = [
       "Trabajamos bajo un modelo de marca blanca. Tú conservas la relación comercial con tu cliente y entregas el proyecto bajo tu marca. Acordamos contigo el dominio y las condiciones de presentación antes de comenzar.",
   },
   {
-    question: "¿Flat latte tendrá contacto con mis clientes?",
+    question: "¿flat latte tendrá contacto con mis clientes?",
     answer:
       "Por defecto, toda la comunicación se realiza contigo. Solo tendremos contacto directo con tu cliente cuando sea necesario y tú lo autorices.",
   },
@@ -236,7 +237,7 @@ const faqs = [
       "Sí. Puedes establecer tu propia tarifa de renovación anual. Nuestro precio mayorista base parte de $300 MXN, según los servicios contratados. La renovación no incluye nuevas funciones ni actualizaciones de contenido.",
   },
   {
-    question: "¿Tengo que trabajar exclusivamente con Flat latte?",
+    question: "¿Tengo que trabajar exclusivamente con flat latte?",
     answer:
       "No. Puedes trabajar con otros proveedores y participar en nuestro programa a tu propio ritmo, sin compromisos mínimos de ventas.",
   },
@@ -259,7 +260,7 @@ const whatsappNumber =
 const hasWhatsApp = /^\d{10,15}$/.test(whatsappNumber);
 
 const whatsappMessage = encodeURIComponent(
-  "¡Hola, Flat latte! Me interesa conocer más sobre su programa de colaboradores. ☕"
+  "¡Hola, flat latte! Me interesa conocer más sobre su programa de colaboradores. ☕"
 );
 
 const contactUrl = hasWhatsApp
@@ -312,9 +313,8 @@ function CheckItem({ children, inverted = false }) {
     <li className="flex items-start gap-3 text-sm leading-relaxed">
 
       <i
-        className={`bi bi-check2 shrink-0 text-lg ${
-          inverted ? "text-[#B9DBB8]" : "text-[#52765B]"
-        }`}
+        className={`bi bi-check2 shrink-0 text-lg ${inverted ? "text-[#B9DBB8]" : "text-[#52765B]"
+          }`}
         aria-hidden="true"
       />
 
@@ -437,7 +437,7 @@ export default function SociosPage() {
                 <div className="flex items-center
                   justify-between gap-3 text-base">
 
-                  <span>Pagas a Flat latte</span>
+                  <span>Pagas a flat latte</span>
 
                   <strong className="whitespace-nowrap">
                     $3,700
@@ -1087,11 +1087,7 @@ export default function SociosPage() {
 
           <div className="mx-auto max-w-3xl text-center">
 
-            <i
-              className="bi bi-cup-hot mb-6 block
-                text-4xl text-[#88644F]"
-              aria-hidden="true"
-            />
+           <BrandIcon className="mx-auto mb-6 w-12" />
 
             <h2 className="text-3xl font-bold
               tracking-tight md:text-5xl">

@@ -15,13 +15,13 @@ import GoogleAnalytics
   from "@/components/analytics/GoogleAnalytics";
 
 const spaceGrotesk = Space_Grotesk({
-  subsets: ["latin"],
+  subsets: [ "latin" ],
   variable: "--font-display",
   display: "swap",
 });
 
 const dmSans = DM_Sans({
-  subsets: ["latin"],
+  subsets: [ "latin" ],
   variable: "--font-body",
   display: "swap",
 });
@@ -30,23 +30,23 @@ export const metadata = {
   metadataBase: new URL(siteConfig.url),
 
   title: {
-    default: `${siteConfig.title} | Flat latte`,
-    template: "%s | Flat latte",
+    default: `${siteConfig.title} | flat latte`,
+    template: "%s | flat latte",
   },
 
   description: siteConfig.description,
 
-  applicationName: "Flat latte",
+  applicationName: "flat latte",
 
   authors: [
     {
-      name: "Flat latte",
+      name: "flat latte",
       url: siteConfig.url,
     },
   ],
 
-  creator: "Flat latte",
-  publisher: "Flat latte",
+  creator: "flat latte",
+  publisher: "flat latte",
 
   robots: {
     index: true,
@@ -61,7 +61,7 @@ export const metadata = {
   },
 
   openGraph: {
-    title: `${siteConfig.title} | Flat latte`,
+    title: `${siteConfig.title} | flat latte`,
     description: siteConfig.description,
     siteName: siteConfig.name,
     locale: siteConfig.locale,
@@ -71,16 +71,16 @@ export const metadata = {
         url: siteConfig.image,
         width: 1200,
         height: 630,
-        alt: "Flat latte - Desarrollo web para pequeños negocios",
+        alt: "flat latte - Desarrollo web para pequeños negocios",
       },
     ],
   },
 
   twitter: {
     card: "summary_large_image",
-    title: `${siteConfig.title} | Flat latte`,
+    title: `${siteConfig.title} | flat latte`,
     description: siteConfig.description,
-    images: [siteConfig.image],
+    images: [ siteConfig.image ],
   },
 };
 

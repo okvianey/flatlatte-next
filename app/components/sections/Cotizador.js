@@ -16,7 +16,7 @@ const extraNames = {
 };
 
 const extraName = (extra) =>
-  extraNames[extra.id] || extra.title;
+  extraNames[ extra.id ] || extra.title;
 
 const getBundle = (base) =>
   bundles.find((b) => b.appliesTo === base.type);
@@ -89,7 +89,7 @@ function togglePack(current) {
   return {
     ...current,
     bundleActive: true,
-    selectedExtras: [...selected.values()],
+    selectedExtras: [ ...selected.values() ],
   };
 }
 
@@ -115,14 +115,14 @@ function changeExtra(current, extra) {
 
     selectedExtras: exists
       ? current.selectedExtras.filter(
-          (e) => e.id !== extra.id
-        )
-      : [...current.selectedExtras, extra],
+        (e) => e.id !== extra.id
+      )
+      : [ ...current.selectedExtras, extra ],
 
     bundleActive:
       current.bundleActive &&
-      exists &&
-      bundle?.extras.includes(extra.id)
+        exists &&
+        bundle?.extras.includes(extra.id)
         ? false
         : current.bundleActive,
   };
@@ -145,10 +145,10 @@ function calculateQuote(selection) {
 
   const activeBundle =
     bundleActive &&
-    bundle &&
-    bundle.extras.every((id) =>
-      selectedExtras.some((extra) => extra.id === id)
-    )
+      bundle &&
+      bundle.extras.every((id) =>
+        selectedExtras.some((extra) => extra.id === id)
+      )
       ? bundle
       : null;
 
@@ -156,8 +156,8 @@ function calculateQuote(selection) {
   // Extras que no están incluidos en el pack
   const additionalExtras = activeBundle
     ? selectedExtras.filter(
-        (extra) => !activeBundle.extras.includes(extra.id)
-      )
+      (extra) => !activeBundle.extras.includes(extra.id)
+    )
     : selectedExtras;
 
 
@@ -187,8 +187,8 @@ function calculateQuote(selection) {
 
   // Obtener el plan de renovación desde products.js
   const renewalPlan = hasCustomDomain
-    ? mantenimientoPlans[1]
-    : mantenimientoPlans[0];
+    ? mantenimientoPlans[ 1 ]
+    : mantenimientoPlans[ 0 ];
 
 
   return {
@@ -207,8 +207,8 @@ function calculateQuote(selection) {
 
 export default function Cotizador() {
 
-  const [selection, setSelection] = useState({
-    base: products[0],
+  const [ selection, setSelection ] = useState({
+    base: products[ 0 ],
     selectedExtras: [],
     bundleActive: false,
   });
@@ -245,7 +245,7 @@ export default function Cotizador() {
       extras.filter((extra) =>
         extra.availableFor.includes(base.type)
       ),
-    [base]
+    [ base ]
   );
 
 
@@ -258,7 +258,7 @@ export default function Cotizador() {
     hasCustomDomain,
   } = useMemo(
     () => calculateQuote(selection),
-    [selection]
+    [ selection ]
   );
 
 
@@ -266,7 +266,7 @@ export default function Cotizador() {
   // EXPERIMENTO A/B DEL CTA
   // ========================================
 
-  const [variant, setVariant] = useState("A");
+  const [ variant, setVariant ] = useState("A");
 
   useEffect(() => {
 
@@ -320,8 +320,8 @@ export default function Cotizador() {
     (
       selectedExtras.length
         ? `✨ *Extras seleccionados:*\n${selectedExtras
-            .map((extra) => `- ${extraName(extra)}`)
-            .join("\n")}\n\n`
+          .map((extra) => `- ${extraName(extra)}`)
+          .join("\n")}\n\n`
         : "\n"
     ) +
 
@@ -404,10 +404,9 @@ export default function Cotizador() {
                   w-full text-left p-5 rounded-2xl
                   border transition relative
 
-                  ${
-                    base.id === product.id
-                      ? "border-black bg-gray-50 ring-2 ring-black"
-                      : "border-gray-200 bg-white"
+                  ${base.id === product.id
+                    ? "border-black bg-gray-50 ring-2 ring-black"
+                    : "border-gray-200 bg-white"
                   }
                 `}
               >
@@ -551,10 +550,9 @@ export default function Cotizador() {
               className={`
                 border rounded-2xl p-4
 
-                ${
-                  bundleActive
-                    ? "bg-gray-50 border-black ring-2 ring-black"
-                    : "border-gray-200 bg-white"
+                ${bundleActive
+                  ? "bg-gray-50 border-black ring-2 ring-black"
+                  : "border-gray-200 bg-white"
                 }
               `}
             >
@@ -728,10 +726,9 @@ export default function Cotizador() {
                       focus-within:ring-2
                       focus-within:ring-black
 
-                      ${
-                        isSelected
-                          ? "border-black bg-gray-50"
-                          : "border-gray-200"
+                      ${isSelected
+                        ? "border-black bg-gray-50"
+                        : "border-gray-200"
                       }
                     `}
                   >
@@ -926,7 +923,7 @@ export default function Cotizador() {
 
                   {hasCustomDomain
                     ? "Dominio y hospedaje"
-                    : "Enlace Flat latte"}
+                    : "Enlace flat latte"}
 
                 </p>
 

@@ -32,13 +32,13 @@ export default function WeLoveCards() {
     <section id="we-love" className="we-love section py-20">
       <div className="container">
         <div className="text-center mb-16">
-          <h1 
+          <h1
             className="text-4xl md:text-5xl font-bold mb-6 bg-gradient-to-r from-amber-200 to-orange-200 bg-clip-text text-transparent"
             data-aos="fade-up"
           >
-            En Flat latte disfrutamos:
+            En flat latte disfrutamos:
           </h1>
-          <p 
+          <p
             className="text-xl text-gray-300 max-w-2xl mx-auto"
             data-aos="fade-up"
             data-aos-delay="100"
@@ -67,16 +67,16 @@ export default function WeLoveCards() {
 
         {/* CTA Final */}
         <div className="text-center bg-gray-800 rounded-2xl py-20">
-          <p 
+          <p
             className="text-2xl md:text-3xl font-bold mb-6 text-white"
             data-aos="fade-up"
           >
             ¿Y tú también amas lo que haces?
           </p>
-          
+
           <div data-aos="fade-up" data-aos-delay="200">
-            <Link 
-              href="/contact" 
+            <Link
+              href="/contact"
               className="btn btn-accent my-10"
             >
               <span className="me-2">🚀</span>

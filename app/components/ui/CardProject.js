@@ -31,7 +31,7 @@ export default function CardProject({
 
         <Image
           src={projectImage}
-          alt={`Proyecto ${title} desarrollado por Flat latte`}
+          alt={`Proyecto ${title} desarrollado por flat latte`}
           fill
           sizes="
             (max-width: 640px) 100vw,

@@ -35,14 +35,14 @@ export default function ServicePage({ content }) {
     )
     .filter(Boolean);
 
-  const heroProject = featuredProjects[0];
+  const heroProject = featuredProjects[ 0 ];
 
   const startingPrice = Math.min(
     ...selectedProducts.map((product) => product.basePrice)
   );
 
   const message = encodeURIComponent(
-    `¡Hola, Flat latte! Me gustaría recibir información sobre ${content.eyebrow.toLowerCase()}.`
+    `¡Hola, flat latte! Me gustaría recibir información sobre ${content.eyebrow.toLowerCase()}.`
   );
 
   const whatsappUrl =
@@ -148,7 +148,7 @@ export default function ServicePage({ content }) {
 
                 <Image
                   src={heroProject.img}
-                  alt={`Proyecto ${heroProject.title} desarrollado por Flat latte`}
+                  alt={`Proyecto ${heroProject.title} desarrollado por flat latte`}
                   fill
                   loading="eager"
                   fetchPriority="high"
@@ -235,11 +235,10 @@ export default function ServicePage({ content }) {
           </header>
 
           <div
-            className={`grid gap-6 mx-auto ${
-              selectedProducts.length === 1
+            className={`grid gap-6 mx-auto ${selectedProducts.length === 1
                 ? "max-w-2xl"
                 : "md:grid-cols-2 max-w-5xl"
-            }`}
+              }`}
           >
             {selectedProducts.map((product) => (
               <article
@@ -298,7 +297,7 @@ export default function ServicePage({ content }) {
                   <p className="mt-2 text-xs text-neutral-500">
                     La renovación con dominio personalizado
                     corresponde al plan de{" "}
-                    {currency(mantenimientoPlans[1].price)}{" "}
+                    {currency(mantenimientoPlans[ 1 ].price)}{" "}
                     MXN al año.
                   </p>
                 )}
@@ -312,7 +311,7 @@ export default function ServicePage({ content }) {
 
                 {content.productTypes.length > 1 && (
                   <Link
-                    href={serviceRoutes[product.type]}
+                    href={serviceRoutes[ product.type ]}
                     className="text-sm text-center mt-4 hover:underline"
                   >
                     Conocer esta solución
@@ -385,16 +384,15 @@ export default function ServicePage({ content }) {
 
               <p className="max-w-2xl mx-auto">
                 Conoce algunas de las soluciones digitales
-                que hemos preparado en Flat latte.
+                que hemos preparado en flat latte.
               </p>
             </header>
 
             <div
-              className={`grid gap-6 mx-auto ${
-                featuredProjects.length === 1
+              className={`grid gap-6 mx-auto ${featuredProjects.length === 1
                   ? "max-w-2xl"
                   : "sm:grid-cols-2 lg:grid-cols-3"
-              }`}
+                }`}
             >
               {featuredProjects.map((project) => (
                 <article
@@ -593,10 +591,7 @@ export default function ServicePage({ content }) {
       <section className="section bg-[var(--surface-muted)]">
         <div className="container text-center">
 
-          <i
-            className="bi bi-cup-hot text-5xl"
-            aria-hidden="true"
-          />
+          <BrandIcon className="mx-auto mb-6 w-12" />
 
           <h2 className="subtitle mt-6">
             Hablemos de tu negocio.

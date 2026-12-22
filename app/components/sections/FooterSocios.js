@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import logo from "@/public/assets/img/logo-black-a.png";
+import BrandLogo from "@/components/ui/BrandLogo";
 
 const footerLinks = [
   {
@@ -25,7 +26,7 @@ const whatsappNumber =
   process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "";
 
 const whatsappMessage = encodeURIComponent(
-  "¡Hola, Flat latte! Me interesa conocer más sobre su programa de colaboradores. ☕"
+  "¡Hola, flat latte! Me interesa conocer más sobre su programa de colaboradores. ☕"
 );
 
 export default function FooterSocios() {
@@ -41,29 +42,10 @@ export default function FooterSocios() {
 
           {/* Marca */}
           <div>
-            <Link
-              href="/socios/"
-              className="inline-flex items-center gap-3"
-            >
-              <Image
-                src={logo}
-                alt="Flat latte"
-                width={50}
-                height={50}
-                className="h-auto w-[45px]
-                  brightness-0 invert"
-              />
-
-              <div className="flex flex-col">
-                <span className="brand text-white">
-                  flat latte
-                </span>
-
-                <span className="mt-1 text-xs text-white/60">
-                  Colaboradores
-                </span>
-              </div>
-            </Link>
+            <BrandLogo
+              variant="light"
+              socios
+            />
 
             <p className="mt-5 max-w-xs text-sm
               leading-relaxed text-white/70">
@@ -108,7 +90,7 @@ export default function FooterSocios() {
             </p>
 
             <Link
-               href={`https://wa.me/${whatsappNumber}?text=${whatsappMessage}`}
+              href={`https://wa.me/${whatsappNumber}?text=${whatsappMessage}`}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-3

@@ -8,7 +8,7 @@ import CalendarMock from "./components/CalendarMock";
 import CalendarProMock from "./components/CalendarProMock";
 
 export default function ReservacionesDemo() {
-  const [form, setForm] = useState({
+  const [ form, setForm ] = useState({
     nombre: "",
     telefono: "",
     email: "",
@@ -17,17 +17,17 @@ export default function ReservacionesDemo() {
     hora: "",
     notas: "",
   });
-  const [loading, setLoading] = useState(false);
-  const [msg, setMsg] = useState("");
-  const [confirm, setConfirm] = useState(null);
+  const [ loading, setLoading ] = useState(false);
+  const [ msg, setMsg ] = useState("");
+  const [ confirm, setConfirm ] = useState(null);
   const [ registros, setRegistros ] = useState([]);
-  
+
   function handleChange(e) {
-    setForm({ ...form, [e.target.name]: e.target.value });
+    setForm({ ...form, [ e.target.name ]: e.target.value });
   }
 
   function handleChange(e) {
-    setForm({ ...form, [e.target.name]: e.target.value });
+    setForm({ ...form, [ e.target.name ]: e.target.value });
   }
 
   function validate() {
@@ -38,54 +38,54 @@ export default function ReservacionesDemo() {
   }
 
   async function handleSubmit(e) {
-  e.preventDefault();
-  const err = validate();
-  if (err) {
-    alert(err);
-    return;
+    e.preventDefault();
+    const err = validate();
+    if (err) {
+      alert(err);
+      return;
+    }
+    setLoading(true);
+    setMsg("");
+
+    try {
+      const nueva = await createReservation(form);
+
+      setConfirm(nueva);
+
+      setRegistros(prev => [ ...prev, nueva ]);
+
+      setMsg("Reservación guardada (simulación exitosa)");
+
+      setForm({
+        nombre: "",
+        telefono: "",
+        email: "",
+        personas: "2",
+        fecha: "",
+        hora: "",
+        notas: "",
+      });
+    } catch (error) {
+      setMsg("Error inesperado");
+    }
+
+    setLoading(false);
   }
-  setLoading(true);
-  setMsg("");
-
-  try {
-    const nueva = await createReservation(form);
-    
-    setConfirm(nueva);
-
-    setRegistros(prev => [...prev, nueva]);
-
-    setMsg("Reservación guardada (simulación exitosa)");
-
-    setForm({
-      nombre: "",
-      telefono: "",
-      email: "",
-      personas: "2",
-      fecha: "",
-      hora: "",
-      notas: "",
-    });
-  } catch (error) {
-    setMsg("Error inesperado");
-  }
-
-  setLoading(false);
-}
 
 
   function openWhatsApp() {
     if (!confirm) return;
     const text = encodeURIComponent(
-      `Flat latte Demo:%0AHola ${confirm.nombre} — tu reservación está confirmada para el ${confirm.fecha} a las ${confirm.hora} para ${confirm.personas} personas. Te esperamos en [Nombre del Café]. Si necesitas cambiarla responde este mensaje.`
+      `flat latte Demo:%0AHola ${confirm.nombre} — tu reservación está confirmada para el ${confirm.fecha} a las ${confirm.hora} para ${confirm.personas} personas. Te esperamos en [Nombre del Café]. Si necesitas cambiarla responde este mensaje.`
     );
     // Abre WhatsApp Web con el texto (usuario puede enviarlo)
     window.open(`https://wa.me/?text=${text}`, "_blank");
   }
 
   useEffect(() => {
-  const stored = JSON.parse(localStorage.getItem("reservas-demo") || "[]");
-  setRegistros(stored);
-}, []);
+    const stored = JSON.parse(localStorage.getItem("reservas-demo") || "[]");
+    setRegistros(stored);
+  }, []);
 
 
   return (
@@ -140,13 +140,13 @@ export default function ReservacionesDemo() {
                 <button type="submit" disabled={loading} className="px-3 py-2 bg-[#4B2E23] text-white border rounded">
                   {loading ? "Reservando..." : "Reservar ahora"}
                 </button>
-                <button type="button" onClick={() => { setForm({ nombre: "María López", telefono: "+52 922 111 2222", email: "maria@ejemplo.com", personas: "3", fecha: new Date().toISOString().slice(0,10), hora: "19:00", notas: "" }); }} className="px-3 py-2 border rounded">Cargar demo</button>
+                <button type="button" onClick={() => { setForm({ nombre: "María López", telefono: "+52 922 111 2222", email: "maria@ejemplo.com", personas: "3", fecha: new Date().toISOString().slice(0, 10), hora: "19:00", notas: "" }); }} className="px-3 py-2 border rounded">Cargar demo</button>
               </div>
-               {msg && (
-                  <p className="text-center text-sm text-green-600 font-semibold mt-2">
-                    {msg}
-                  </p>
-                )}
+              {msg && (
+                <p className="text-center text-sm text-green-600 font-semibold mt-2">
+                  {msg}
+                </p>
+              )}
             </form>
 
             {/* Confirmación */}
@@ -167,37 +167,37 @@ export default function ReservacionesDemo() {
           <aside>
             <ReservationsTable registros={registros} />
 
-           
-          {
-            confirm && 
+
+            {
+              confirm &&
               <div className="bg-white border rounded-lg p-4 shadow-sm mb-6">
                 <h3 className="text-lg font-medium text-[#4B2E23]">Vista demo: Google Calendar</h3>
                 <div className="mt-3 border rounded p-3">
                   <p className="text-sm text-gray-600">
-                    (Simulación) Tu calendario mostrará la nueva reserva en 
+                    (Simulación) Tu calendario mostrará la nueva reserva en
                     <b> {confirm.fecha}</b> a las <b>{confirm.hora}</b>.
                   </p>
-                    <div className="mt-3 w-full h-full rounded bg-white flex items-center justify-center border-dashed border-2 border-gray-200">
-                      {
-                     confirm ?    
-                          <CalendarProMock reserva={confirm} />
-                          : (<div className="text-sm text-gray-400 mb-6">
-                        Aún no hay reservación confirmada para mostrar en la vista previa.
-                      </div>)
-                    } 
+                  <div className="mt-3 w-full h-full rounded bg-white flex items-center justify-center border-dashed border-2 border-gray-200">
+                    {
+                      confirm ?
+                        <CalendarProMock reserva={confirm} />
+                        : (<div className="text-sm text-gray-400 mb-6">
+                          Aún no hay reservación confirmada para mostrar en la vista previa.
+                        </div>)
+                    }
 
-                      
+
                   </div>
                 </div>
-              </div> 
-              }
-            
+              </div>
+            }
+
 
           </aside>
         </div>
 
         <footer className="mt-10 text-center text-gray-500">
-          <p>Demo creado por Flat latte — Reservaciones automáticas (demo)</p>
+          <p>Demo creado por flat latte — Reservaciones automáticas (demo)</p>
         </footer>
       </div>
     </main>

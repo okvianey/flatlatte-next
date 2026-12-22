@@ -31,13 +31,13 @@ export const portfolioItems = [
       'Diseño adaptable a dispositivos móviles',
     ],
 
-    tags: ['Next.js', 'Tailwind CSS'],
+    tags: [ 'Next.js', 'Tailwind CSS' ],
 
-    img: portfolioImages['bocanada-mockup'],
-    homeImage: portfolioImages['bocanada-mockup'],
+    img: portfolioImages[ 'bocanada-mockup' ],
+    homeImage: portfolioImages[ 'bocanada-mockup' ],
 
     gallery: [
-      portfolioImages['bocanada-2.jpg'],
+      portfolioImages[ 'bocanada-2.jpg' ],
     ],
 
     href: '/proyectos/bocanada/',
@@ -46,10 +46,10 @@ export const portfolioItems = [
     productId: 'catalogo-whatsapp',
 
     seoTitle:
-    "Catálogo digital de repostería con pedidos por WhatsApp",
+      "Catálogo digital de repostería con pedidos por WhatsApp",
 
-  seoDescription:
-   "Conoce Bocanada, un catálogo digital de repostería desarrollado por Flat latte para mostrar productos, gestionar pedidos y facilitar las ventas por WhatsApp.",
+    seoDescription:
+      "Conoce Bocanada, un catálogo digital de repostería desarrollado por flat latte para mostrar productos, gestionar pedidos y facilitar las ventas por WhatsApp.",
     showHome: '0',
     showPortfolio: true,
   },
@@ -83,14 +83,14 @@ export const portfolioItems = [
       'Diseño responsive',
     ],
 
-    tags: ['Next.js', 'Tailwind CSS'],
+    tags: [ 'Next.js', 'Tailwind CSS' ],
 
-    img: portfolioImages['swmonse-mockup'],
-    homeImage: portfolioImages['swmonse-mockup'],
+    img: portfolioImages[ 'swmonse-mockup' ],
+    homeImage: portfolioImages[ 'swmonse-mockup' ],
 
     gallery: [
-      portfolioImages['swmonse-2.jpg'],
-      portfolioImages['swmonse-3.jpg'],
+      portfolioImages[ 'swmonse-2.jpg' ],
+      portfolioImages[ 'swmonse-3.jpg' ],
     ],
 
     href: '/proyectos/spanish-with-monse/',
@@ -131,13 +131,13 @@ export const portfolioItems = [
       'Diseño adaptable a celulares',
     ],
 
-    tags: ['HTML', 'CSS', 'JavaScript', 'Bootstrap'],
+    tags: [ 'HTML', 'CSS', 'JavaScript', 'Bootstrap' ],
 
-    img: portfolioImages['localespalmitas-mockup'],
-    homeImage: portfolioImages['localespalmitas-mockup'],
+    img: portfolioImages[ 'localespalmitas-mockup' ],
+    homeImage: portfolioImages[ 'localespalmitas-mockup' ],
 
     gallery: [
-      portfolioImages['localespalmitas.jpg'],
+      portfolioImages[ 'localespalmitas.jpg' ],
     ],
 
     href: '/proyectos/locales-palmitas/',
@@ -178,13 +178,13 @@ export const portfolioItems = [
       'Diseño responsive',
     ],
 
-    tags: ['HTML', 'CSS', 'JavaScript', 'Bootstrap'],
+    tags: [ 'HTML', 'CSS', 'JavaScript', 'Bootstrap' ],
 
-    img: portfolioImages['algodon-mockup'],
-    homeImage: portfolioImages['algodon-mockup'],
+    img: portfolioImages[ 'algodon-mockup' ],
+    homeImage: portfolioImages[ 'algodon-mockup' ],
 
     gallery: [
-      portfolioImages['algodon.jpg'],
+      portfolioImages[ 'algodon.jpg' ],
     ],
 
     href: '/proyectos/algodon-de-azucar/',
@@ -225,13 +225,13 @@ export const portfolioItems = [
       'Interfaz adaptable a dispositivos móviles',
     ],
 
-    tags: ['Gatsby', 'React', 'Material UI'],
+    tags: [ 'Gatsby', 'React', 'Material UI' ],
 
-    img: portfolioImages['himnapp-mockup'],
-    homeImage: portfolioImages['himnapp-mockup'],
+    img: portfolioImages[ 'himnapp-mockup' ],
+    homeImage: portfolioImages[ 'himnapp-mockup' ],
 
     gallery: [
-      portfolioImages['himnapp-3.jpg'],
+      portfolioImages[ 'himnapp-3.jpg' ],
     ],
 
     href: '/proyectos/himnapp/',
@@ -270,13 +270,13 @@ export const portfolioItems = [
       'Diseño responsive',
     ],
 
-    tags: ['HTML', 'CSS', 'JavaScript', 'Bootstrap'],
+    tags: [ 'HTML', 'CSS', 'JavaScript', 'Bootstrap' ],
 
-    img: portfolioImages['losdaners-mockup'],
-    homeImage: portfolioImages['losdaners-mockup'],
+    img: portfolioImages[ 'losdaners-mockup' ],
+    homeImage: portfolioImages[ 'losdaners-mockup' ],
 
     gallery: [
-      portfolioImages['los-daners-1.jpg'],
+      portfolioImages[ 'los-daners-1.jpg' ],
     ],
 
     href: '/proyectos/los-daners/',

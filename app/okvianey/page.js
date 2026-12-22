@@ -3,7 +3,7 @@ import Link from "next/link";
 
 export default function Okvianey() {
   const links = [
-     {
+    {
       href: "https://www.linkedin.com/in/okvianey/",
       image: "/assets/img/dia.jpg",
       alt: "LinkedIn",
@@ -30,12 +30,12 @@ export default function Okvianey() {
     {
       href: "https://flatlatte.com/",
       image: "/assets/img/flatlatte.webp",
-      alt: "Flat latte",
-      text: "Flat latte",
+      alt: "flat latte",
+      text: "flat latte",
       description: "Sitios Web para cafeterías",
       emoji: "💻"
     },
-    
+
     {
       href: "https://www.instagram.com/okvianey",
       image: "/assets/img/dia.jpg",
@@ -67,7 +67,7 @@ export default function Okvianey() {
           {/* About Section */}
           <div className="bg-white rounded-xl shadow-sm p-6 mb-8">
             <h1 className="text-2xl font-bold text-gray-800 mb-2">Hola, soy Vianey.</h1>
-    
+
             <div className="text-gray-700 text-sm space-y-3">
               <p>
                 Cuando no estoy diseñando cursos, ando tomando café,
@@ -78,7 +78,7 @@ export default function Okvianey() {
                   rel="noopener noreferrer"
                   className="font-bold underline underline-offset-4 hover:text-gray-500 transition-colors"
                 >
-                  Flat latte
+                  flat latte
                 </a>{" "}
                 o haciendo música con el{" "}
                 <a

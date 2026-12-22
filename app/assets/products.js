@@ -25,14 +25,14 @@ export const products = [
       "Hasta 2 secciones",
       "Catálogo con hasta 10 productos",
       "Botón directo a WhatsApp",
-      "Subdominio Flat latte incluido el primer año",
+      "Subdominio flat latte incluido el primer año",
       // "Entrega en 48 horas",
       "2 revisiones incluidas",
       // "Video tutorial"
     ],
 
     renewalNote:
-      "Renovación del enlace Flat latte: $400 MXN al año, a partir del segundo año. Sin cobros automáticos.",
+      "Renovación del enlace flat latte: $400 MXN al año, a partir del segundo año. Sin cobros automáticos.",
 
     cta: "Quiero mi catálogo",
     ejemplo: "https://bocanada.flatlatte.com/",
@@ -89,7 +89,7 @@ export const extras = [
       "Redactamos los textos de tu página para explicar claramente qué vendes y cómo contactarte.",
     price: 1200,
     level: "quick",
-    availableFor: ["web", "whatsapp"],
+    availableFor: [ "web", "whatsapp" ],
   },
   {
     id: "optimizacion-seo",
@@ -98,7 +98,7 @@ export const extras = [
       "Configuramos tu perfil para que más personas te encuentren cuando buscan tu servicio.",
     price: 1200,
     level: "quick",
-    availableFor: ["whatsapp"],
+    availableFor: [ "whatsapp" ],
   },
   {
     id: "orders",
@@ -107,7 +107,7 @@ export const extras = [
       "Recibe pedidos en tu WhatsApp, de forma ordenada y fácil para ti y tus clientes.",
     price: 1200,
     level: "quick",
-    availableFor: ["web"],
+    availableFor: [ "web" ],
   },
   // {
   //   id: "blog",
@@ -133,7 +133,7 @@ export const extras = [
     title: "Dominio (tunegocio.com) + Hospedaje",
     description: "Tu marca con nombre profesional.",
     price: 1550,
-    availableFor: ["whatsapp"],
+    availableFor: [ "whatsapp" ],
   },
   {
     id: "agenda",
@@ -141,7 +141,7 @@ export const extras = [
     description:
       "Configuras tus horarios una vez y las reservas se acomodan automáticamente sin ajustes manuales.",
     price: 2000,
-    availableFor: ["web"],
+    availableFor: [ "web" ],
   },
 ];
 
@@ -178,7 +178,7 @@ export const bundles = [
     title: "Pack Negocio Profesional",
     subtitle: "Todo lo que la mayoría de negocios agrega después",
     appliesTo: "web",
-    extras: ["copy", "orders"],
+    extras: [ "copy", "orders" ],
     originalPrice: 2400,
     bundlePrice: 1990,
     highlight: true
@@ -188,7 +188,7 @@ export const bundles = [
     title: "Más Alcance",
     subtitle: "Optimizado para que más personas te encuentren en Google",
     appliesTo: "whatsapp",
-    extras: ["copy", "optimizacion-seo", "domain"],
+    extras: [ "copy", "optimizacion-seo", "domain" ],
     originalPrice: 3950,
     bundlePrice: 2400,
     highlight: true

@@ -43,7 +43,7 @@ export async function generateMetadata({ params }) {
     description:
       project.seoDescription ||
       project.description ||
-      `Conoce ${project.title}, un proyecto desarrollado por Flat latte.`,
+      `Conoce ${project.title}, un proyecto desarrollado por flat latte.`,
 
     path: project.href,
 
@@ -167,7 +167,7 @@ export default async function PortfolioPage({ params }) {
 
             <Image
               src={mainImage}
-              alt={`${project.title} - Proyecto desarrollado por Flat latte`}
+              alt={`${project.title} - Proyecto desarrollado por flat latte`}
               fill
               loading="eager"
               sizes="(max-width: 768px) 100vw, 1152px"
@@ -329,11 +329,10 @@ export default async function PortfolioPage({ params }) {
             </h2>
 
             <div
-              className={`grid gap-6 ${
-                project.gallery.length > 1
+              className={`grid gap-6 ${project.gallery.length > 1
                   ? "grid-cols-1 md:grid-cols-2"
                   : "grid-cols-1 max-w-2xl mx-auto"
-              }`}
+                }`}
             >
 
               {project.gallery.map((img, index) => (

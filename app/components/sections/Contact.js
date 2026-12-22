@@ -1,9 +1,10 @@
 import Link from "next/link";
 import "bootstrap-icons/font/bootstrap-icons.css";
+import BrandIcon from "@/components/ui/BrandIcon";
 
 export default function Contact() {
   const message = encodeURIComponent(
-    "¡Hola, Flat latte! Me gustaría platicar sobre mi negocio y conocer qué opciones tienen para mí."
+    "¡Hola, flat latte! Me gustaría platicar sobre mi negocio y conocer qué opciones tienen para mí."
   );
 
   const whatsappUrl = `https://wa.me/529223400366?text=${message}`;
@@ -19,7 +20,7 @@ export default function Contact() {
       <div className="container text-center">
         <div className="max-w-3xl mx-auto">
 
-  
+
 
           {/* Encabezado */}
           <h2 className="subtitle mt-6">
@@ -82,10 +83,7 @@ export default function Contact() {
           {/* Alcance geográfico */}
           <div className="mt-12 pt-6 border-t border-black/10">
             <p className="text-sm text-neutral-500">
-              <i
-                className="bi bi-cup-hot me-2"
-                aria-hidden="true"
-              />
+              <BrandIcon className="mx-auto mb-6 w-12" />
               Prometemos responder antes de que se te enfríe el café.
             </p>
           </div>

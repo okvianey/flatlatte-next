@@ -1,5 +1,7 @@
 import "bootstrap-icons/font/bootstrap-icons.css";
 
+import BrandLogo from "@/components/ui/BrandLogo";
+
 import Link from "next/link";
 import ButtonHighlight from "../ui/ButtonHighlight";
 
@@ -29,7 +31,7 @@ export default function Footer() {
 
   const companyLinks = [
     {
-      title: "Conoce Flat latte",
+      title: "Conoce flat latte",
       url: "/nosotros/",
     },
     {
@@ -57,22 +59,7 @@ export default function Footer() {
 
           <div className="col-span-2 lg:col-span-1 text-center lg:text-left">
 
-            <Link
-              href="/"
-              className="font-bold relative inline-block group py-1"
-            >
-
-              <h4 className="brand relative z-10">
-                Flat latte
-              </h4>
-
-              <p className="text-xs relative z-10 mt-1">
-                Hecho con café y código
-              </p>
-
-              <span className="absolute bottom-0 left-0 w-0 py-3 bg-yellow-200 opacity-60 -rotate-1 transition-all duration-300 group-hover:w-full z-0" />
-
-            </Link>
+            <BrandLogo variant="dark" />
 
             <p className="text-sm leading-relaxed mt-4 max-w-xs mx-auto lg:mx-0">
               Soluciones digitales para pequeños negocios.
@@ -86,7 +73,7 @@ export default function Footer() {
                 href="https://wa.me/529223400366?text=Hola%21%20Me%20gustar%C3%ADa%20informaci%C3%B3n"
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label="Contactar a Flat latte por WhatsApp"
+                aria-label="Contactar a flat latte por WhatsApp"
                 className="relative inline-block group text-2xl"
                 data-analytics-location="footer"
               >
@@ -106,7 +93,7 @@ export default function Footer() {
 
           {/* Soluciones */}
 
-          <nav aria-label="Servicios de Flat latte">
+          <nav aria-label="Servicios de flat latte">
 
             <h4 className="text-base font-semibold mb-4">
               Soluciones
@@ -128,12 +115,12 @@ export default function Footer() {
 
           </nav>
 
-          {/* Información de Flat latte */}
+          {/* Información de flat latte */}
 
-          <nav aria-label="Información de Flat latte">
+          <nav aria-label="Información de flat latte">
 
             <h4 className="text-base font-semibold mb-4">
-              Flat latte
+              flat latte
             </h4>
 
             <ul className="flex flex-col items-start gap-3 text-sm">
@@ -159,7 +146,7 @@ export default function Footer() {
         <div className="border-t border-black/10 mt-10 pt-5 flex flex-col md:flex-row items-center justify-between gap-3 text-xs opacity-70">
 
           <p>
-            © {new Date().getFullYear()} Flat latte.
+            © {new Date().getFullYear()} flat latte.
           </p>
 
           <AnalyticsPreferences />

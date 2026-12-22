@@ -81,6 +81,105 @@
   line-height: 1;
 }
 
+
+/* ========================================
+   FLAT LATTE — BRAND LOGO
+======================================== */
+
+.brand-logo {
+  @apply inline-flex items-center shrink-0;
+  gap: 8px;
+  text-decoration: none;
+}
+
+/* Isotipo */
+
+.brand-logo-icon {
+  width: 36px;
+  height: auto;
+  flex-shrink: 0;
+}
+
+/* Contenedor del texto */
+
+.brand-logo-content {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+/* Nombre */
+
+.brand-logo-name {
+  font-family: var(--font-display), sans-serif;
+  font-weight: 700;
+  font-size: 1.5rem;
+  letter-spacing: -0.055em;
+  line-height: 1;
+  text-transform: lowercase;
+  white-space: nowrap;
+}
+
+/* Subtítulo */
+
+.brand-logo-subtitle {
+  font-family: var(--font-body), sans-serif;
+  font-weight: 400;
+  font-size: 0.7rem;
+  letter-spacing: 0.025em;
+  line-height: 1.2;
+  margin-top: 4px;
+  text-transform: lowercase;
+}
+
+/* Variante oscura */
+
+.brand-logo-dark {
+  color: var(--text-default);
+}
+
+.brand-logo-dark .brand-logo-subtitle {
+  color: #88644F;
+}
+
+/* Variante clara */
+
+.brand-logo-light {
+  color: #ffffff;
+}
+
+.brand-logo-light .brand-logo-subtitle {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+/* ===== RESPONSIVE ===== */
+
+@media (max-width: 640px) {
+
+  .brand-logo-icon {
+    width: 30px;
+  }
+
+  .brand-logo-name {
+    font-size: 1.25rem;
+  }
+
+  .brand-logo-subtitle {
+    font-size: 0.625rem;
+  }
+
+  /* Header compacto */
+
+  .brand-logo-compact .brand-logo-content {
+    display: none;
+  }
+
+  .brand-logo-compact .brand-logo-icon {
+    width: 44px;
+  }
+
+}
+
 .main-title,
 .title,
 .subtitle,

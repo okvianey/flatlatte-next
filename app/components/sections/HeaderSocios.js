@@ -3,7 +3,8 @@
 import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import logo from "@/public/assets/img/logo-black-a.png";
+import BrandLogo from "@/components/ui/BrandLogo";
+import BrandIcon from "@/components/ui/BrandIcon";
 import "bootstrap-icons/font/bootstrap-icons.css";
 
 const navLinks = [
@@ -26,7 +27,7 @@ const navLinks = [
 ];
 
 export default function HeaderSocios() {
-  const [menuOpen, setMenuOpen] = useState(false);
+  const [ menuOpen, setMenuOpen ] = useState(false);
 
   const closeMenu = () => setMenuOpen(false);
 
@@ -44,32 +45,13 @@ export default function HeaderSocios() {
         justify-between gap-4 py-4">
 
         {/* Logo */}
-        <Link
-          href="/socios/"
-          aria-label="Flat latte - Programa de colaboradores"
+        <BrandLogo
+          variant="dark"
+          socios
+          compactMobile
+          eager
           onClick={closeMenu}
-          className="flex shrink-0 items-center gap-3"
-        >
-          <Image
-            src={logo}
-            alt="Flat latte"
-            width={60}
-            height={60}
-            className="h-auto w-[40px] lg:w-[50px]"
-            loading="eager"
-          />
-
-          <div className="flex flex-col">
-            <span className="brand whitespace-nowrap">
-              flat latte
-            </span>
-
-            <span className="mt-1 text-[10px]
-              tracking-wide text-[#88644F] sm:text-xs">
-              Colaboradores
-            </span>
-          </div>
-        </Link>
+        />
 
         {/* Navegación de escritorio */}
         <nav
@@ -125,9 +107,8 @@ export default function HeaderSocios() {
               items-center justify-center lg:hidden"
           >
             <i
-              className={`bi ${
-                menuOpen ? "bi-x-lg" : "bi-list"
-              } text-2xl`}
+              className={`bi ${menuOpen ? "bi-x-lg" : "bi-list"
+                } text-2xl`}
               aria-hidden="true"
             />
           </button>
@@ -196,7 +177,7 @@ export default function HeaderSocios() {
                 aria-hidden="true"
               />
 
-              Volver a Flat latte
+              Volver a flat latte
             </Link>
 
           </div>
