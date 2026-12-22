@@ -5,6 +5,7 @@ import { products, mantenimientoPlans } from "@/assets/products";
 import { portfolioItems } from "@/assets/portfolio-items";
 
 import "bootstrap-icons/font/bootstrap-icons.css";
+import BrandIcon from "@/components/ui/BrandIcon";
 
 const serviceRoutes = {
   web: "/servicios/paginas-web/",
