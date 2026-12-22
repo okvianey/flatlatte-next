@@ -1,359 +1,284 @@
-import { portfolioImages } from "@/assets/imagesProjects";
-
-// ========================================
-// EXPORTACIONES INDIVIDUALES EXISTENTES
-// ========================================
-
-export const himnapp = {
-  title: "himnapp",
-  type: "app web",
-  description: "",
-  img: "public/assets/img/portfolio/himnapp-3.jpg",
-  href: "/portfolio/himnapp/",
-  url: "https://himnapp.flatlatte.com/"
-};
-
-export const swmonse = {
-  title: "Spanish with Monse",
-  type: "Website",
-  description: "",
-  img: "assets/image/swmonse-2.jpg",
-  href: "/portfolio/swmonse/",
-  url: "https://www.spanishwithmonse.com/"
-};
-
-export const temperamentos = {
-  title: "Temperamentos",
-  type: "app web",
-  description: "",
-  tags: ["html/css", "javascript", "nextjs", "tailwind"],
-  img: "url(/image/temperamentos-2.jpg)",
-  href: "/portfolio/temperamentos/",
-  url: "https://okvianey.github.io/temperamentos/"
-};
-
-export const focusNow = {
-  title: "Focus Now",
-  type: "app web",
-  description: "",
-  tags: ["html/css", "javascript", "react"],
-  img: "url(/image/focus-now/focusnow-app.jpg)",
-  href: "/portfolio/focusNow/",
-  url: ""
-};
-
-export const pieb = {
-  title: "PIEB Co",
-  type: "web",
-  description: "",
-  tags: ["html/css", "javascript", "wordpress"],
-  img: "url(/image/pieb-3.jpg)",
-  href: "/portfolio/pieb/",
-  url: "https://www.iglesiabautistacoatza.com/"
-};
-
-export const himnappweb = {
-  title: "Himnapp - website",
-  type: "web",
-  description: "",
-  tags: ["html/css", "javascript", "bootstrap"],
-  img: "url(/image/himnappweb-3.jpg)",
-  href: "/portfolio/himnappweb/",
-  url: "https://okvianey.github.io/himnappweb/"
-};
-
-export const sucval = {
-  title: "SUCVAL",
-  type: "web",
-  description: "",
-  tags: ["html/css", "javascript", "bootstrap"],
-  img: "url(/image/sucval.jpg)",
-  href: "/portfolio/sucval/",
-  url: "https://sucval.flatlatte.com/"
-};
-
-export const algodon = {
-  title: "Algodón de Azúcar",
-  type: "web",
-  description: "",
-  tags: ["html/css", "javascript", "bootstrap"],
-  img: "url(/image/algodon.jpg)",
-  href: "/portfolio/algodon/",
-  url: "https://himnapp.flatlatte.com/"
-};
-
-export const losdaners = {
-  title: "Los Daners",
-  type: "web",
-  description: "",
-  tags: ["html/css", "javascript", "bootstrap"],
-  img: "url(/image/los-daners-1.jpg)",
-  href: "/portfolio/losdaners/",
-  url: "https://losdaners.flatlatte.com/"
-};
-
-export const localespalmitas = {
-  title: "Locales Palmitas",
-  type: "web",
-  description: "",
-  tags: ["html/css", "javascript", "bootstrap"],
-  img: "url(/image/localespalmitas.jpg)",
-  href: "/portfolio/localespalmitas/",
-  url: "https://localespalmitas.flatlatte.com/"
-};
-
-// ========================================
-// PORTAFOLIO PRINCIPAL
-// ========================================
+import { portfolioImages } from '@/assets/imagesProjects';
 
 export const portfolioItems = [
-  {
-    title: "himnapp",
-    type: "app web",
-    category: "Aplicación web · Música",
 
-    description:
-      "Una aplicación web para facilitar la consulta de himnos.",
-
-    tags: ["gatsby", "mui"],
-    img: portfolioImages["himnapp-3.jpg"],
-    href: "/proyectos/himnapp/",
-    url: "https://himnapp.flatlatte.com/",
-    showHome: ""
-  },
+  // ==========================================
+  // BOCANADA
+  // ==========================================
 
   {
-    title: "PIEB",
-    type: "web",
-    category: "Página web · Organización religiosa",
+    title: 'Bocanada',
+    slug: 'bocanada',
+    type: 'app web',
+    category: 'Catálogo de ventas por WhatsApp',
 
     description:
-      "Un espacio digital para compartir información de la iglesia y conectar con su comunidad.",
-
-    solution:
-      "Una página web que reúne la información de la organización en un espacio accesible desde internet.",
-
-    tags: ["html/css", "javascript", "wordpress"],
-    img: portfolioImages["pieb-3.jpg"],
-    href: "/proyectos/pieb/",
-    url: "https://www.iglesiabautistacoatza.com/",
-    showHome: ""
-  },
-
-  {
-    title: "Locales Palmitas",
-    type: "web",
-    category: "Página web · Inmobiliaria",
-
-    description:
-      "Una presencia digital para mostrar espacios comerciales en renta y conectar con posibles arrendatarios.",
+      'Un catálogo digital que facilita la consulta de productos y permite realizar pedidos directamente por WhatsApp.',
 
     challenge:
-      "Presentar los espacios comerciales disponibles y facilitar que las personas interesadas conozcan sus características y ubicación.",
+      'Mostrar los productos de una repostería artesanal, organizar los pedidos y facilitar la comunicación con sus clientes sin depender de una tienda en línea tradicional.',
 
     solution:
-      "Una página web que reúne fotografías, información de los locales y opciones de contacto en un espacio accesible desde cualquier dispositivo.",
+      'Desarrollamos un catálogo digital que permite explorar productos, seleccionar cantidades y enviar pedidos organizados directamente a WhatsApp.',
 
     features: [
-      "Presentación de espacios comerciales",
-      "Fotografías de los locales",
-      "Información de ubicación",
-      "Opciones de contacto",
-      "Diseño adaptable a dispositivos móviles"
+      'Catálogo digital de productos',
+      'Filtro por categorías',
+      'Disponibilidad de productos',
+      'Carrito de pedidos',
+      'Cálculo de costos de envío',
+      'Pedidos directamente por WhatsApp',
+      'Diseño adaptable a dispositivos móviles',
     ],
 
-    tags: ["html/css", "javascript", "bootstrap"],
-    img: portfolioImages["localespalmitas.jpg"],
-    homeImage: portfolioImages["localespalmitas-mockup"],
+    tags: ['Next.js', 'Tailwind CSS'],
+
+    img: portfolioImages['bocanada-mockup'],
+    homeImage: portfolioImages['bocanada-mockup'],
 
     gallery: [
-      portfolioImages["localespalmitas.jpg"]
+      portfolioImages['bocanada-2.jpg'],
     ],
 
-    productId: "web-google-negocio",
-    href: "/proyectos/locales-palmitas/",
-    url: "https://localespalmitas.flatlatte.com/",
-    showHome: "2"
+    href: '/proyectos/bocanada/',
+    url: 'https://bocanada.flatlatte.com',
+
+    productId: 'catalogo-whatsapp',
+
+    showHome: '0',
+    showPortfolio: true,
   },
 
+
+  // ==========================================
+  // SPANISH WITH MONSE
+  // ==========================================
+
   {
-    title: "Spanish with Monse",
-    type: "Website",
-    category: "Página web · Servicios profesionales",
+    title: 'Spanish with Monse',
+    slug: 'spanish-with-monse',
+    type: 'Website',
+    category: 'Página web para servicios profesionales',
 
     description:
-      "Una página profesional para presentar sus clases de español, generar confianza y facilitar la reserva de clases de prueba.",
+      'Una presencia digital profesional para conectar a una profesora de español con estudiantes de diferentes partes del mundo.',
 
     challenge:
-      "Presentar sus servicios de enseñanza de español en un espacio propio, explicar su metodología y conectar con estudiantes potenciales.",
+      'Comunicar el valor de las clases privadas de español, transmitir confianza y facilitar el contacto con nuevos estudiantes internacionales.',
 
     solution:
-      "Una página web bilingüe que presenta su experiencia, servicios, metodología de enseñanza y testimonios de estudiantes, con acceso a la reserva de clases de prueba.",
+      'Creamos una página web bilingüe que presenta su metodología, experiencia y servicios de forma clara y cercana, facilitando la reserva de una clase de prueba.',
 
     features: [
-      "Presentación de servicios y metodología",
-      "Contenido en español e inglés",
-      "Testimonios de estudiantes",
-      "Acceso a reseñas de italki",
-      "Reserva de clases de prueba",
-      "Diseño responsive"
+      'Sitio web bilingüe',
+      'Presentación de servicios',
+      'Información sobre la metodología de enseñanza',
+      'Acceso a reseñas y experiencia profesional',
+      'Llamadas a la acción para reservar clases',
+      'Diseño responsive',
     ],
 
-    tags: ["html/css", "javascript", "nextjs"],
-    img: portfolioImages["swmonse-3.jpg"],
-    homeImage: portfolioImages["swmonse-mockup"],
+    tags: ['Next.js', 'Tailwind CSS'],
+
+    img: portfolioImages['swmonse-mockup'],
+    homeImage: portfolioImages['swmonse-mockup'],
 
     gallery: [
-      portfolioImages["swmonse-2.jpg"],
-      portfolioImages["swmonse-3.jpg"]
+      portfolioImages['swmonse-2.jpg'],
+      portfolioImages['swmonse-3.jpg'],
     ],
 
-    productId: "web-google-negocio",
-    href: "/proyectos/spanish-with-monse/",
-    url: "https://www.spanishwithmonse.com/",
-    showHome: "1"
+    href: '/proyectos/spanish-with-monse/',
+    url: 'https://www.spanishwithmonse.com/',
+
+    productId: 'web-google-negocio',
+
+    showHome: '1',
+    showPortfolio: true,
   },
 
+
+  // ==========================================
+  // LOCALES PALMITAS
+  // ==========================================
+
   {
-    title: "Bocanada",
-    type: "app web",
-    category: "Catálogo digital · Repostería",
+    title: 'Locales Palmitas',
+    slug: 'locales-palmitas',
+    type: 'web',
+    category: 'Página web inmobiliaria',
 
     description:
-      "Un catálogo digital para consultar productos, conocer su disponibilidad y realizar pedidos por WhatsApp.",
+      'Un espacio digital para mostrar locales comerciales en renta y facilitar el contacto con potenciales arrendatarios.',
 
     challenge:
-      "Simplificar la presentación de los productos de repostería y facilitar el proceso de pedidos sin depender de conversaciones extensas por mensaje.",
+      'Centralizar la información de los espacios disponibles y permitir que las personas conozcan sus características antes de solicitar informes.',
 
     solution:
-      "Desarrollamos un catálogo digital con filtros de productos, disponibilidad, carrito de pedidos y cálculo de envío, conectado directamente a WhatsApp.",
+      'Diseñamos un sitio web que presenta los inmuebles, destaca sus características y facilita la comunicación con las personas interesadas.',
 
     features: [
-      "Catálogo digital de productos",
-      "Filtros por categoría",
-      "Consulta de disponibilidad",
-      "Carrito de pedidos",
-      "Cálculo de costos de envío",
-      "Envío de pedidos por WhatsApp",
-      "Diseño adaptable a dispositivos móviles"
+      'Presentación de espacios comerciales',
+      'Fotografías de los inmuebles',
+      'Información de ubicación',
+      'Características y beneficios',
+      'Acceso directo a contacto',
+      'Diseño adaptable a celulares',
     ],
 
-    tags: ["Next.js", "Tailwind"],
-    img: portfolioImages["bocanada-2.jpg"],
-    homeImage: portfolioImages["bocanada-mockup"],
+    tags: ['HTML', 'CSS', 'JavaScript', 'Bootstrap'],
+
+    img: portfolioImages['localespalmitas-mockup'],
+    homeImage: portfolioImages['localespalmitas-mockup'],
 
     gallery: [
-      portfolioImages["bocanada-2.jpg"]
+      portfolioImages['localespalmitas.jpg'],
     ],
 
-    productId: "catalogo-whatsapp",
-    href: "/proyectos/bocanada/",
-    url: "https://bocanada.flatlatte.com",
-    showHome: "0"
+    href: '/proyectos/locales-palmitas/',
+    url: 'https://localespalmitas.flatlatte.com/',
+
+    productId: 'web-google-negocio',
+
+    showHome: '2',
+    showPortfolio: true,
   },
 
+
+  // ==========================================
+  // ALGODÓN DE AZÚCAR
+  // ==========================================
+
   {
-    title: "CASAS",
-    type: "app web",
-    category: "Aplicación web",
+    title: 'Algodón de Azúcar',
+    slug: 'algodon-de-azucar',
+    type: 'web',
+    category: 'Página web para emprendimientos',
 
     description:
-      "Un proyecto de desarrollo web personalizado.",
+      'Una página web que refleja la personalidad de una marca dedicada a crear prendas y calzado pintados a mano.',
 
-    tags: ["Next.js", "Tailwind"],
-    img: portfolioImages["casas-2.jpg"],
+    challenge:
+      'Mostrar el valor de los productos personalizados, explicar el proceso creativo y facilitar las solicitudes de cotización.',
+
+    solution:
+      'Creamos una experiencia visual que destaca los diseños de la marca, presenta su proceso de trabajo y guía a los visitantes hacia el contacto directo.',
+
+    features: [
+      'Presentación de marca',
+      'Galería de productos y diseños',
+      'Explicación del proceso de personalización',
+      'Acceso a cotizaciones',
+      'Diseño adaptado a la identidad del negocio',
+      'Diseño responsive',
+    ],
+
+    tags: ['HTML', 'CSS', 'JavaScript', 'Bootstrap'],
+
+    img: portfolioImages['algodon-mockup'],
+    homeImage: portfolioImages['algodon-mockup'],
 
     gallery: [
-      portfolioImages["casas-1.jpg"]
+      portfolioImages['algodon.jpg'],
     ],
 
-    href: "/proyectos/casas/",
-    url: "https://casas.flatlatte.com",
-    showHome: ""
+    href: '/proyectos/algodon-de-azucar/',
+    url: 'https://algodondeazucar.flatlatte.com/',
+
+    productId: 'web-google-negocio',
+
+    showHome: '',
+    showPortfolio: true,
   },
 
-  {
-    title: "SUCVAL",
-    type: "web",
-    category: "Página web · Negocios",
 
-    description:
-      "Un sitio web para dar presencia digital al negocio y facilitar el acceso a su información.",
-
-    tags: ["html/css", "javascript", "bootstrap"],
-    img: portfolioImages["sucval.jpg"],
-    href: "/proyectos/sucval/",
-    url: "https://sucval.flatlatte.com/",
-    showHome: ""
-  },
+  // ==========================================
+  // HIMNAPP
+  // ==========================================
 
   {
-    title: "Algodón de Azúcar",
-    slug: "algodon-de-azucar",
-    type: "web",
-    category: "Página web · Productos personalizados",
+    title: 'Himnapp',
+    slug: 'himnapp',
+    type: 'app web',
+    category: 'Aplicación web',
 
     description:
-      "Una página web para exhibir diseños personalizados y facilitar las solicitudes de cotización.",
+      'Un himnario digital diseñado para encontrar y consultar himnos de manera rápida, sencilla y accesible.',
 
     challenge:
-      "Mostrar los trabajos realizados y explicar cómo los clientes pueden solicitar prendas personalizadas.",
+      'Facilitar la consulta de himnos desde cualquier dispositivo, evitando la necesidad de buscar manualmente en un himnario físico.',
 
     solution:
-      "Una página visual que presenta la colección de diseños, explica el proceso creativo y facilita las solicitudes de cotización.",
+      'Desarrollamos una aplicación web con una interfaz minimalista, buscador de himnos y navegación sencilla, priorizando la facilidad de uso.',
 
     features: [
-      "Galería de diseños",
-      "Presentación del proceso creativo",
-      "Acceso a solicitudes de cotización",
-      "Diseño adaptable a celulares"
+      'Buscador de himnos',
+      'Consulta por número y título',
+      'Lectura optimizada',
+      'Modo oscuro',
+      'Opciones para compartir',
+      'Interfaz adaptable a dispositivos móviles',
     ],
 
-    tags: ["html/css", "javascript", "bootstrap"],
-    img: portfolioImages["algodon.jpg"],
-    productId: "web-google-negocio",
-    href: "/proyectos/algodon-de-azucar/",
-    url: "https://algodondeazucar.flatlatte.com/",
-    showHome: ""
+    tags: ['Gatsby', 'React', 'Material UI'],
+
+    img: portfolioImages['himnapp-mockup'],
+    homeImage: portfolioImages['himnapp-mockup'],
+
+    gallery: [
+      portfolioImages['himnapp-3.jpg'],
+    ],
+
+    href: '/proyectos/himnapp/',
+    url: 'https://himnapp.flatlatte.com/',
+
+    showHome: '',
+    showPortfolio: true,
   },
+
+
+  // ==========================================
+  // LOS DANERS
+  // ==========================================
 
   {
-    title: "Los Daners",
-    type: "web",
-    category: "Página web · Música y artistas",
+    title: 'Los Daners',
+    slug: 'los-daners',
+    type: 'web',
+    category: 'Página web para proyectos musicales',
 
     description:
-      "Un espacio digital para compartir la historia de la banda, su música y sus plataformas digitales.",
+      'Un espacio digital que reúne la identidad, historia y música de una banda en un solo lugar.',
 
     challenge:
-      "Reunir la identidad, la historia y los enlaces musicales de la banda en un sitio propio.",
+      'Crear un punto de encuentro digital donde los seguidores puedan conocer la historia del proyecto y acceder a sus plataformas musicales.',
 
     solution:
-      "Una página web que refleja la identidad visual de Los Daners y conecta a sus seguidores con su música e historia.",
+      'Diseñamos una página web con un enfoque visual y minimalista, utilizando la fotografía como protagonista y respetando la identidad de la banda.',
 
     features: [
-      "Presentación de la banda",
-      "Historia del proyecto musical",
-      "Galería fotográfica",
-      "Enlaces a plataformas digitales",
-      "Diseño responsive"
+      'Presentación del proyecto musical',
+      'Historia de la banda',
+      'Galería fotográfica',
+      'Enlaces a plataformas musicales',
+      'Integración de redes sociales',
+      'Diseño responsive',
     ],
 
-    tags: ["html/css", "javascript", "bootstrap"],
-    img: portfolioImages["los-daners-1.jpg"],
-    href: "/proyectos/los-daners/",
-    url: "https://losdaners.flatlatte.com/",
-    showHome: ""
+    tags: ['HTML', 'CSS', 'JavaScript', 'Bootstrap'],
+
+    img: portfolioImages['losdaners-mockup'],
+    homeImage: portfolioImages['losdaners-mockup'],
+
+    gallery: [
+      portfolioImages['los-daners-1.jpg'],
+    ],
+
+    href: '/proyectos/los-daners/',
+    url: 'https://losdaners.flatlatte.com/',
+
+    showHome: '',
+    showPortfolio: true,
   },
 
-  // {
-  //   title: "Temperamentos",
-  //   type: "app web",
-  //   description: "",
-  //   tags: ["html/css", "javascript", "nextjs", "tailwind"],
-  //   img: portfolioImages["temperamentos-2.jpg"],
-  //   href: "/proyectos/temperamentos/",
-  //   url: "https://okvianey.github.io/temperamentos/",
-  //   showHome: ""
-  // },
 ];

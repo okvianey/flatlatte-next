@@ -1,34 +1,79 @@
-import Image from "next/image"
-import Link from "next/link"
+import Image from "next/image";
+import Link from "next/link";
+import "bootstrap-icons/font/bootstrap-icons.css";
 
-const CardProject = ({
+export default function CardProject({
   title,
   href,
   img,
-  type
-}) => {
+  homeImage,
+  type,
+  category,
+  description,
+}) {
+  const projectImage = homeImage || img;
+
   return (
     <Link
-      key={title}
       href={href}
-      className="group overflow-hidden flex flex-col bg-cover rounded bg-slate-50 transition ease-in-out duration-300 transform hover:scale-[1.03]"
+      className="
+        group flex h-full flex-col
+        bg-white rounded-xl
+        border border-black/10
+        overflow-hidden
+        transition-all duration-300
+        hover:shadow-lg
+        hover:-translate-y-1
+      "
     >
-      <div
-        className="relative h-100 overflow-hidden h-80 group bg-slate-100 filter-none sm:filter saturate-50 group-hover:filter-none"
-      >
+      {/* Mockup del proyecto */}
+      <div className="relative w-full aspect-[5/3] bg-[var(--surface-muted)] overflow-hidden">
+
         <Image
-          src={img}
-          alt={`${title} - portfolio project`}
+          src={projectImage}
+          alt={`Proyecto ${title} desarrollado por Flat Latte`}
           fill
-          className="object-cover object-top"
+          sizes="
+            (max-width: 640px) 100vw,
+            (max-width: 1024px) 50vw,
+            33vw
+          "
+          className="object-contain"
         />
-      </div>  
-      <div className="p-4">
-        <h3 className="font-semibold">{title}</h3>
-        <div className="text-xs text-[var(--accent)]">{type}</div>
+
+      </div>
+
+      {/* Información del proyecto */}
+      <div className="p-5 flex flex-col flex-1">
+
+        <p className="text-xs text-[var(--accent)] mb-2">
+          {category || type}
+        </p>
+
+        <h3 className="text-xl font-semibold mb-2">
+          {title}
+        </h3>
+
+        {description && (
+          <p className="text-sm leading-relaxed text-neutral-600 mb-5">
+            {description}
+          </p>
+        )}
+
+        <div className="mt-auto pt-4 border-t border-black/10 flex items-center justify-between">
+
+          <span className="text-sm font-medium">
+            Ver proyecto
+          </span>
+
+          <i
+            className="bi bi-arrow-up-right transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1"
+            aria-hidden="true"
+          />
+
+        </div>
+
       </div>
     </Link>
-  )
+  );
 }
-
-export default CardProject

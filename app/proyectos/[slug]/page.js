@@ -1,293 +1,324 @@
 import { portfolioItems } from "@/assets/portfolio-items";
-import { products } from "@/assets/products";
+import ButtonIconL from "@/components/ui/ButtonIconL";
 import Image from "next/image";
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import "bootstrap-icons/font/bootstrap-icons.css";
 
 
-// Obtener slug desde la ruta existente
+// Obtener slug del proyecto
 function getSlugFromHref(href) {
-  return href
-    .replace(/^\/proyectos\//, "")
-    .replace(/\/+$/, "");
+  return href.replace("/proyectos/", "").replace(/\/$/, "");
 }
 
 
-// Buscar un proyecto
-function getPortfolioItem(slug) {
-  return portfolioItems.find(
-    (item) =>
-      item.slug === slug ||
-      getSlugFromHref(item.href) === slug
-  );
-}
-
-
-// Generación estática
+// Generar rutas estáticas para GitHub Pages
 export async function generateStaticParams() {
   return portfolioItems.map((item) => ({
-    slug: item.slug || getSlugFromHref(item.href)
+    slug: item.slug || getSlugFromHref(item.href),
   }));
 }
 
 
-// SEO individual
-export async function generateMetadata({ params }) {
-  const { slug } = await params;
-  const item = getPortfolioItem(slug);
-
-  if (!item) {
-    return {
-      title: "Proyecto no encontrado | Flat Latte"
-    };
-  }
-
-  return {
-    title: `${item.title} | Proyectos Flat Latte`,
-    description:
-      item.description ||
-      `Conoce el proyecto ${item.title}, desarrollado por Flat Latte.`,
-
-    alternates: {
-      canonical: `https://flatlatte.com${item.href}`
-    }
-  };
-}
-
-
-// Página individual
 export default async function PortfolioPage({ params }) {
+
   const { slug } = await params;
 
-  const portfolioItem = getPortfolioItem(slug);
+  const project = portfolioItems.find(
+    (item) =>
+      item.slug === slug ||
+      getSlugFromHref(item.href) === slug
+  );
 
-  if (!portfolioItem) {
-    notFound();
+
+  // Proyecto no encontrado
+  if (!project) {
+    return (
+      <section className="section">
+        <div className="container pt-6">
+
+          <h1 className="text-4xl font-semibold mb-4">
+            Proyecto no encontrado
+          </h1>
+
+          <p className="mb-6">
+            El proyecto que buscas no está disponible.
+          </p>
+
+          <ButtonIconL url="/proyectos" icon="">
+            Volver al portafolio
+          </ButtonIconL>
+
+        </div>
+      </section>
+    );
   }
 
-  // Producto relacionado
-  const relatedProduct = products.find(
-    (product) => product.id === portfolioItem.productId
-  );
 
-  // Imagen principal
-  const mainImage =
-    portfolioItem.homeImage || portfolioItem.img;
+  const mainImage = project.homeImage || project.img;
 
-  // Mensaje personalizado
-  const message = encodeURIComponent(
-    `Hola, vi el proyecto ${portfolioItem.title} en su portafolio y me gustaría tener una solución similar para mi negocio.${
-      relatedProduct
-        ? ` Me interesa el servicio de ${relatedProduct.name}.`
-        : ""
-    }`
-  );
-
-  const whatsappUrl =
-    `https://wa.me/529223400366?text=${message}`;
 
   return (
-    <main className="pt-28 md:pt-32 pb-20">
-      <div className="container max-w-5xl">
+    <main className="section">
 
-        {/* Navegación */}
+      <div className="container pt-6">
+
+
+        {/* =====================================
+            NAVEGACIÓN
+        ===================================== */}
+
         <Link
           href="/proyectos/"
-          className="inline-flex items-center gap-2 text-sm opacity-70 hover:opacity-100 transition mb-8"
+          className="inline-flex items-center gap-2 text-sm mb-8 hover:opacity-60 transition"
         >
-          <span aria-hidden="true">←</span>
+          <i className="bi bi-arrow-left" aria-hidden="true" />
           Todos los proyectos
         </Link>
 
-        {/* INTRO DEL PROYECTO */}
-        <header className="max-w-3xl mb-8">
+
+        {/* =====================================
+            ENCABEZADO
+        ===================================== */}
+
+        <header className="max-w-3xl mb-10">
 
           <p className="text-sm text-[var(--accent)] mb-3">
-            {portfolioItem.category || portfolioItem.type}
+            {project.category || project.type}
           </p>
 
-          <h1 className="text-4xl md:text-6xl tracking-tight mb-5">
-            {portfolioItem.title}
+          <h1 className="text-4xl md:text-6xl tracking-tight mb-4">
+            {project.title}
           </h1>
 
-          <p className="text-lg md:text-xl leading-relaxed text-neutral-600">
-            {portfolioItem.description}
+          <p className="text-lg leading-relaxed text-neutral-600 mb-6">
+            {project.description}
           </p>
 
-        </header>
-
-        {/* IMAGEN PRINCIPAL */}
-        {mainImage && (
-          <div className="relative w-full aspect-[5/3] rounded-2xl overflow-hidden bg-neutral-100">
-
-            <Image
-              src={mainImage}
-              alt={`Diseño web desarrollado para ${portfolioItem.title}`}
-              fill
-              sizes="(max-width: 768px) 100vw, 1000px"
-              loading="eager"
-              className={
-                portfolioItem.homeImage
-                  ? "object-cover"
-                  : "object-contain"
-              }
-            />
-
-          </div>
-        )}
-
-        {/* BOTONES PRINCIPALES */}
-        <div className="mt-6 flex flex-col sm:flex-row gap-3">
-
-          {portfolioItem.url && (
+          {project.url && (
             <a
-              href={portfolioItem.url}
+              href={project.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="btn btn-primary text-center"
+              className="btn btn-accent"
             >
-              Ver sitio funcionando ↗
+              Visitar sitio web
+              <i
+                className="bi bi-arrow-up-right ms-2"
+                aria-hidden="true"
+              />
             </a>
           )}
 
-          <a
-            href={whatsappUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="btn btn-accent text-center"
+        </header>
+
+
+        {/* =====================================
+            MOCKUP PRINCIPAL
+        ===================================== */}
+
+        {mainImage && (
+
+          <div
+            className="
+              relative
+              w-full
+              aspect-[5/3]
+              bg-[var(--surface-muted)]
+              rounded-xl
+              overflow-hidden
+              border border-black/10
+            "
           >
-            Quiero algo similar
-          </a>
+
+            <Image
+              src={mainImage}
+              alt={`${project.title} - Proyecto desarrollado por Flat Latte`}
+              fill
+              loading="eager"
+              sizes="(max-width: 768px) 100vw, 1152px"
+              className="object-contain"
+            />
+
+          </div>
+
+        )}
+
+
+        {/* =====================================
+            SOBRE EL PROYECTO
+        ===================================== */}
+
+        <div className="grid grid-cols-1 md:grid-cols-5 gap-8 lg:gap-14 mt-12 md:mt-16">
+
+          {/* Información principal */}
+          <div className="md:col-span-3 space-y-8">
+
+            {project.challenge && (
+              <div>
+
+                <h2 className="text-2xl md:text-3xl mb-3">
+                  El reto
+                </h2>
+
+                <p className="leading-relaxed text-neutral-600">
+                  {project.challenge}
+                </p>
+
+              </div>
+            )}
+
+
+            <div>
+
+              <h2 className="text-2xl md:text-3xl mb-3">
+                Nuestra solución
+              </h2>
+
+              <p className="leading-relaxed text-neutral-600">
+                {project.solution ||
+                  project.longDescription ||
+                  project.description}
+              </p>
+
+            </div>
+
+          </div>
+
+
+          {/* Funcionalidades del proyecto */}
+          <div className="md:col-span-2">
+
+            <div className="bg-white border border-black/10 rounded-xl p-6">
+
+              {project.features?.length > 0 && (
+
+                <div>
+
+                  <h2 className="text-xl mb-5">
+                    ¿Qué incluye?
+                  </h2>
+
+                  <ul className="space-y-4">
+
+                    {project.features.map((feature, index) => (
+
+                      <li
+                        key={index}
+                        className="flex items-start gap-3 text-sm leading-relaxed"
+                      >
+
+                        <i
+                          className="bi bi-check2 text-[var(--accent)]"
+                          aria-hidden="true"
+                        />
+
+                        <span>{feature}</span>
+
+                      </li>
+
+                    ))}
+
+                  </ul>
+
+                </div>
+
+              )}
+
+
+              {/* Tecnologías */}
+
+              {project.tags?.length > 0 && (
+
+                <div className="mt-6 pt-6 border-t border-black/10">
+
+                  <h3 className="text-sm font-semibold mb-3">
+                    Tecnologías utilizadas
+                  </h3>
+
+                  <div className="flex flex-wrap gap-2">
+
+                    {project.tags.map((tech, index) => (
+
+                      <span
+                        key={index}
+                        className="
+                          text-xs
+                          bg-[var(--surface-muted)]
+                          px-3 py-1.5
+                          rounded-full
+                        "
+                      >
+                        {tech}
+                      </span>
+
+                    ))}
+
+                  </div>
+
+                </div>
+
+              )}
+
+
+              {project.githubUrl && (
+
+                <a
+                  href={project.githubUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 text-sm mt-6"
+                >
+                  <i className="bi bi-github" aria-hidden="true" />
+                  Ver código
+                </a>
+
+              )}
+
+            </div>
+
+          </div>
 
         </div>
 
-        {/* SOBRE EL PROYECTO */}
-        {(portfolioItem.challenge ||
-          portfolioItem.solution ||
-          portfolioItem.longDescription) && (
 
-          <section className="mt-16 md:mt-20">
+        {/* =====================================
+            GALERÍA DEL PROYECTO
+        ===================================== */}
 
-            <h2 className="text-3xl tracking-tight mb-8">
-              Sobre el proyecto
-            </h2>
-
-            <div
-              className={`grid grid-cols-1 gap-8 ${
-                portfolioItem.challenge &&
-                (portfolioItem.solution ||
-                  portfolioItem.longDescription)
-                  ? "md:grid-cols-2"
-                  : ""
-              }`}
-            >
-
-              {portfolioItem.challenge && (
-                <div>
-
-                  <h3 className="text-xl mb-3">
-                    La necesidad
-                  </h3>
-
-                  <p className="leading-relaxed text-neutral-600">
-                    {portfolioItem.challenge}
-                  </p>
-
-                </div>
-              )}
-
-              {(portfolioItem.solution ||
-                portfolioItem.longDescription) && (
-
-                <div>
-
-                  <h3 className="text-xl mb-3">
-                    La solución
-                  </h3>
-
-                  <p className="leading-relaxed text-neutral-600">
-                    {portfolioItem.solution ||
-                      portfolioItem.longDescription}
-                  </p>
-
-                </div>
-
-              )}
-
-            </div>
-
-          </section>
-
-        )}
-
-        {/* FUNCIONALIDADES */}
-        {portfolioItem.features?.length > 0 && (
-
-          <section className="mt-14">
-
-            <h2 className="text-3xl tracking-tight mb-6">
-              Funcionalidades desarrolladas
-            </h2>
-
-            <div className="bg-white border border-neutral-200 rounded-2xl p-6 md:p-8">
-
-              <ul className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-5">
-
-                {portfolioItem.features.map((feature, index) => (
-
-                  <li
-                    key={index}
-                    className="flex items-start gap-3"
-                  >
-
-                    <span
-                      className="font-semibold text-[var(--accent)]"
-                      aria-hidden="true"
-                    >
-                      ✓
-                    </span>
-
-                    <span>{feature}</span>
-
-                  </li>
-
-                ))}
-
-              </ul>
-
-            </div>
-
-          </section>
-
-        )}
-
-        {/* GALERÍA */}
-        {portfolioItem.gallery?.length > 0 && (
+        {project.gallery?.length > 0 && (
 
           <section className="mt-16">
 
-            <h2 className="text-3xl tracking-tight mb-6">
-              Conoce el proyecto
+            <h2 className="text-2xl md:text-3xl mb-6">
+              Un vistazo al proyecto
             </h2>
 
             <div
-              className={`grid grid-cols-1 gap-6 ${
-                portfolioItem.gallery.length > 1
-                  ? "md:grid-cols-2"
-                  : "max-w-2xl mx-auto"
+              className={`grid gap-6 ${
+                project.gallery.length > 1
+                  ? "grid-cols-1 md:grid-cols-2"
+                  : "grid-cols-1 max-w-2xl mx-auto"
               }`}
             >
 
-              {portfolioItem.gallery.map((image, index) => (
+              {project.gallery.map((img, index) => (
 
                 <div
                   key={index}
-                  className="relative w-full aspect-square rounded-2xl overflow-hidden bg-neutral-100 border border-neutral-200"
+                  className="
+                    relative
+                    w-full
+                    aspect-square
+                    bg-[var(--surface-muted)]
+                    rounded-xl
+                    overflow-hidden
+                    border border-black/10
+                  "
                 >
 
                   <Image
-                    src={image}
-                    alt={`${portfolioItem.title} - Vista ${index + 1}`}
+                    src={img}
+                    alt={`${project.title} - Vista del proyecto ${index + 1}`}
                     fill
                     sizes="(max-width: 768px) 100vw, 50vw"
                     className="object-contain"
@@ -303,104 +334,63 @@ export default async function PortfolioPage({ params }) {
 
         )}
 
-        {/* TECNOLOGÍAS */}
-        {portfolioItem.tags?.length > 0 && (
 
-          <section className="mt-12 pt-8 border-t border-neutral-200">
+        {/* =====================================
+            CTA COMERCIAL
+        ===================================== */}
 
-            <h2 className="text-lg font-semibold mb-4">
-              Tecnologías utilizadas
-            </h2>
+        <section className="mt-16 bg-[var(--surface-muted)] rounded-xl px-6 py-12 md:py-16 text-center">
 
-            <div className="flex flex-wrap gap-2">
+          <h2 className="subtitle">
 
-              {portfolioItem.tags.map((tech, index) => (
+            {project.productId === "catalogo-whatsapp"
+              ? "Tus productos también merecen ser vistos."
+              : "Tu proyecto puede ser el siguiente."}
 
-                <span
-                  key={index}
-                  className="px-3 py-1 bg-neutral-100 border border-neutral-200 rounded-full text-xs text-neutral-600"
-                >
-                  {tech}
-                </span>
-
-              ))}
-
-            </div>
-
-            {portfolioItem.githubUrl && (
-
-              <a
-                href={portfolioItem.githubUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-block text-sm underline mt-5"
-              >
-                Ver código del proyecto ↗
-              </a>
-
-            )}
-
-          </section>
-
-        )}
-
-        {/* CONVERSIÓN */}
-        <section className="mt-16 md:mt-20 bg-white rounded-2xl border border-neutral-200 p-8 md:p-12 text-center">
-
-          {relatedProduct && (
-            <p className="text-sm text-[var(--accent)] mb-4">
-              {relatedProduct.name}
-            </p>
-          )}
-
-          <h2 className="text-3xl md:text-4xl max-w-2xl mx-auto mb-5 tracking-tight">
-            ¿Te gustaría tener algo así para tu negocio?
           </h2>
 
-          <p className="text-neutral-600 leading-relaxed max-w-xl mx-auto mb-8">
-            Cuéntanos qué necesitas y descubramos cómo
-            podemos adaptar esta solución a tu negocio.
+          <p className="max-w-xl mx-auto mb-6">
+            Cuéntanos qué necesita tu negocio. Nosotros nos
+            encargamos de convertirlo en una solución digital
+            simple, bonita y funcional.
           </p>
 
           <div className="flex flex-col sm:flex-row justify-center gap-3">
 
-            <a
-              href={whatsappUrl}
-              target="_blank"
-              rel="noopener noreferrer"
+            <Link
+              href="/precios/"
               className="btn btn-accent"
             >
-              Hablemos de mi proyecto
-            </a>
+              Cotizar mi proyecto
+              <i className="bi bi-arrow-right ms-2" aria-hidden="true" />
+            </Link>
 
             <Link
-              href="/precios/#cotizador"
+              href="/#contact"
               className="btn btn-primary"
             >
-              Ver opciones y precios
+              Hablemos
             </Link>
 
           </div>
 
-          <p className="text-xs text-neutral-500 mt-5">
-            Cada proyecto se adapta a las necesidades de tu negocio.
-          </p>
-
         </section>
 
-        {/* VOLVER */}
-        <div className="mt-10">
 
-          <Link
-            href="/proyectos/"
-            className="inline-flex items-center gap-2 text-sm hover:opacity-60 transition"
-          >
-            ← Volver al portafolio
-          </Link>
+        {/* =====================================
+            VOLVER AL PORTAFOLIO
+        ===================================== */}
+
+        <div className="mt-10 pt-6 border-t border-black/10">
+
+          <ButtonIconL url="/proyectos" icon="">
+            Volver al portafolio
+          </ButtonIconL>
 
         </div>
 
       </div>
+
     </main>
   );
 }

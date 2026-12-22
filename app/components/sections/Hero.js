@@ -1,63 +1,144 @@
 import Image from "next/image";
 import Link from "next/link";
-import imgHero from "@/public/assets/img/flatlatte-v.webp";
+import "bootstrap-icons/font/bootstrap-icons.css";
+
+import imgHero from "@/public/assets/img/hero-flatlatte.webp";
 
 export default function Hero() {
+
+  const whatsappMessage = encodeURIComponent(
+    "Hola, me gustaría recibir asesoría sobre qué solución digital necesita mi negocio."
+  );
+
   return (
-    <section className="bg-[var(--bg)] pt-28 pb-12 lg:pt-32 lg:pb-20 xl:min-h-[90svh] flex items-center">
-      <div className="container grid grid-cols-1 lg:grid-cols-2 items-center gap-10 lg:gap-12">
+    <section
+      id="home"
+      className="
+        bg-[var(--bg)]
+        min-h-svh
+        flex items-center
+        pt-28 pb-12
+        lg:pt-28 lg:pb-16
+      "
+    >
 
-        {/* Contenido */}
-        <div>
+      <div className="container">
 
-          <h1 className="text-4xl sm:text-6xl xl:text-7xl tracking-tight leading-[1.05]">
-            Tu negocio tiene algo que merece ser visto
-          </h1>
+        <div className="grid grid-cols-1 lg:grid-cols-[1.15fr_0.85fr] items-center gap-10 lg:gap-16">
 
-          <p className="mt-5 max-w-xl text-base md:text-lg leading-relaxed">
-            Creamos páginas web y catálogos digitales para que
-            tus clientes conozcan tus productos, te encuentren
-            en Google y te contacten por WhatsApp.
-          </p>
+          {/* Contenido principal */}
+          <div>
 
-          {/* Botones */}
-          <div className="mt-8 flex flex-col sm:flex-row gap-3">
+            <p className="text-sm font-medium text-[var(--accent)] mb-4">
+              Desarrollo web para pequeños negocios
+            </p>
 
-            <Link
-              href="/#product"
-              className="btn btn-primary w-full sm:w-auto text-center"
-            >
-              Ver soluciones
-            </Link>
+            <h1 className="
+              text-5xl
+              sm:text-6xl
+              lg:text-7xl
+              tracking-tight
+              leading-[1.05]
+            ">
+              Tu negocio tiene algo que merece ser visto.
+            </h1>
 
-            <Link
-              href="/proyectos/"
-              className="btn btn-accent w-full sm:w-auto text-center"
-            >
-              Ver proyectos
-            </Link>
+            <p className="
+              mt-6
+              max-w-xl
+              text-base
+              md:text-lg
+              leading-relaxed
+              text-neutral-600
+            ">
+              Creamos páginas web y catálogos digitales para que
+              tus clientes te encuentren, conozcan tus productos
+              y te contacten fácilmente.
+            </p>
+
+
+            {/* Botones */}
+            <div className="mt-8 flex flex-col sm:flex-row gap-3">
+
+              <Link
+                href="/#product"
+                className="btn btn-accent text-center"
+              >
+                Ver soluciones y precios
+
+                <i
+                  className="bi bi-arrow-right ms-2"
+                  aria-hidden="true"
+                />
+              </Link>
+
+              <a
+                href={`https://wa.me/529223400366?text=${whatsappMessage}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn btn-primary text-center"
+              >
+
+                <i
+                  className="bi bi-whatsapp me-2"
+                  aria-hidden="true"
+                />
+
+                Hablemos de tu negocio
+
+              </a>
+
+            </div>
+
+
+            {/* Información de precios */}
+            <div className="mt-5 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs md:text-sm text-neutral-600">
+
+              <span>
+                Desde <strong>$1,900 MXN</strong>
+              </span>
+
+              <span className="hidden sm:inline">·</span>
+
+              <span>
+                Sin mensualidades obligatorias
+              </span>
+
+            </div>
 
           </div>
 
-          {/* Información comercial */}
-          <p className="mt-5 text-sm opacity-70">
-            Desde $1,900 MXN · Sin mensualidades obligatorias
-          </p>
-        </div>
 
-        {/* Imagen */}
-        <div className="relative w-full aspect-[4/3] lg:aspect-[4/5] xl:aspect-square rounded-lg overflow-hidden shadow-sm">
-          <Image
-            src={imgHero}
-            alt="Flat Latte, estudio de desarrollo web para pequeños negocios"
-            fill
-            loading="eager"
-            sizes="(max-width: 1023px) 100vw, 50vw"
-            className="object-cover"
-          />
+          {/* Fotografía */}
+          <div className="w-full max-w-[440px] mx-auto lg:ms-auto">
+
+            <div className="
+              relative
+              w-full
+              aspect-[3/4]
+              rounded-xl
+              overflow-hidden
+              bg-[var(--surface-muted)]
+            ">
+
+              <Image
+                src={imgHero}
+                alt="Trabajando en el desarrollo de proyectos digitales de Flat Latte"
+                fill
+                loading="eager"
+                fetchPriority="high"
+                sizes="(max-width: 640px) 100vw, 440px"
+                className="object-cover object-center"
+              />
+
+            </div>
+
+          </div>
+
         </div>
 
       </div>
+
     </section>
   );
 }

@@ -1,6 +1,7 @@
 import { portfolioItems } from "@/assets/portfolio-items";
 import Image from "next/image";
 import Link from "next/link";
+import CardProject from "@/components/ui/CardProject";  
 
 export const metadata = {
   title: "Proyectos | Flat Latte",
@@ -46,64 +47,17 @@ export default function Proyectos() {
         </header>
 
         {/* Proyectos */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
 
-          {projects.map((it) => (
-            <Link
-              key={it.href}
-              href={it.href}
-              className="group h-full flex flex-col bg-white border border-neutral-200 rounded-2xl p-4 transition-all duration-300 hover:shadow-lg"
-            >
-
-              {/* Imagen */}
-              <div className="relative w-full aspect-[5/3] rounded-xl overflow-hidden bg-neutral-100">
-
-                <Image
-                  src={it.homeImage || it.img}
-                  alt={`Proyecto ${it.title}`}
-                  fill
-                  sizes="(max-width: 767px) 100vw, (max-width: 1023px) 50vw, 33vw"
-                  className={`${
-                    it.homeImage
-                      ? "object-cover"
-                      : "object-contain"
-                  } transition-transform duration-500 group-hover:scale-[1.04]`}
-                />
-
-              </div>
-
-              {/* Contenido */}
-              <div className="flex flex-col flex-1 px-1 pt-5 pb-2">
-
-                <p className="text-xs text-[var(--accent)] mb-2">
-                  {it.category || it.type}
-                </p>
-
-                <h2 className="text-xl font-semibold mb-3">
-                  {it.title}
-                </h2>
-
-                <p className="text-sm text-neutral-600 leading-relaxed mb-5">
-                  {it.description}
-                </p>
-
-                <div className="mt-auto flex items-center gap-2 text-sm font-medium">
-
-                  Ver proyecto
-
-                  <span
-                    aria-hidden="true"
-                    className="transition-transform group-hover:translate-x-1"
-                  >
-                    →
-                  </span>
-
-                </div>
-
-              </div>
-
-            </Link>
-          ))}
+          {portfolioItems
+            .filter((project) => project.showPortfolio !== false)
+            .map((project) => (
+              <CardProject
+                key={project.slug || project.href}
+                {...project}
+              />
+            ))
+          }
 
         </div>
 
